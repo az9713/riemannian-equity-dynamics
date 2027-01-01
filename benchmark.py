@@ -65,6 +65,27 @@ def compare(d, candidate, baseline='drift', target='stock'):
     return z,initial.mean(),penalty.mean()
 
 
+def market_tests(d):
+    """Positive savings favor the market. Use matched draws for both tails."""
+    rows = []
+    for name in ['seasonal_quarter','seasonal_bayes','surprise_quarter','surprise_bayes','pooled']:
+        forward,_,_ = compare(d,name)
+        reverse,_,_ = compare(d,'drift',name)
+        np.testing.assert_allclose(reverse.gap,-forward.gap,atol=1e-14)
+        toward = (d[name]-d.drift)*np.where(d.residual>=0,1.,-1.)
+        if name!='pooled':
+            np.testing.assert_allclose(forward.gap,toward,atol=1e-12)
+        up = infer(reverse,2)
+        down = infer(forward,2)
+        rows.append(dict(rule=name,market_mae=up['fixed'],
+                         rule_mae=up['bayes'],market_saving=up['gap'],
+                         lower=up['lower'],upper=up['upper'],p_market=up['p'],
+                         p_rule=down['p'],p_two=min(1.,2*min(up['p'],down['p'])),
+                         toward_count=int((toward>0).sum()),away_count=int((toward<0).sum()),
+                         toward_total=toward.clip(lower=0).sum(),away_total=-toward.clip(upper=0).sum()))
+    return pd.DataFrame(rows)
+
+
 def summarize(d):
     rows = []
     def record(c,b='drift',target='stock',selection='all',k=2):
@@ -103,7 +124,8 @@ if __name__=='__main__':
         pd.testing.assert_frame_equal(hist,pd.read_csv(source))
     d = replay(panel,pd.read_csv(source))
     results = summarize(d)
-    for name,frame in [('benchmark-tests',d),('benchmark-results',results)]:
+    for name,frame in [('benchmark-tests',d),('benchmark-results',results),
+                       ('market-tests',market_tests(d))]:
         path = root/(name+'.csv')
         if args.write:
             frame.to_csv(path,index=False,lineterminator='\n')
