@@ -58,3 +58,5 @@
 !/revision-inputs.csv
 !/revision-tests.csv
 !/revisions.py
+!/shrinkage.py
+!/shrinkage-tests.csv
