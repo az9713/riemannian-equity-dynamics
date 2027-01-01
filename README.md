@@ -1,5 +1,13 @@
 # Riemannian equity dynamics
 
+The research map covers 27 studies of equity returns, risk, portfolio allocation and volatility regimes. The final ten experiments use monthly forecasts from January 2017 through December 2026.
+
+**[Final ten experiments and mathematical derivations](https://az9713.github.io/riemannian-equity-dynamics/methods.html#final-batch)** · [Results](final-tests.csv) · [Reproduction guide](FINAL-DATA.md)
+
+Two gains survived adjustment across ten tests. Affine averaging reduced average absolute volatility error by 5.77% across three external fund baskets. An intrinsic covariance filter beat its log-coordinate counterpart, although a 63-day rolling estimate beat both. Neither result establishes higher investment returns. The fund baskets were selected retrospectively.
+
+## Original equity study
+
 Does similarity in joint stock and market risk predict one-year equity returns? This study compares seven US equities over 2022–2026 and separates historical forecasts from conditional valuations for December 2027.
 
 **[Read the results](https://az9713.github.io/riemannian-equity-dynamics/index.html)** · **[Interactive research map](https://az9713.github.io/riemannian-equity-dynamics/research-map.html)** · **[Mathematical derivations](https://az9713.github.io/riemannian-equity-dynamics/methods.html)**
