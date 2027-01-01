@@ -133,3 +133,9 @@
 !/scripts/shared-final/final_checks.py
 !/scripts/shared-final/final_inputs.py
 !/scripts/shared-final/README.md
+
+!/data/07-generalization/volatility-summary.csv
+
+!/data/07-generalization/volatility-baskets.csv
+
+!/scripts/07-generalization/volatility.py

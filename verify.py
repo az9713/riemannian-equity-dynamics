@@ -10,14 +10,17 @@ ROOT=Path(__file__).resolve().parent
 DATA=ROOT/'data'
 T=set("AAPL AMZN GOOGL META MSFT NVDA TSLA".split())
 tables={f.name:f for f in DATA.glob('*/*.csv')}
-assert len(tables)==len(list(DATA.rglob('*.csv')))==56, 'Missing, misplaced or duplicate table'
+assert len(tables)==len(list(DATA.rglob('*.csv')))==58, 'Missing, misplaced or duplicate table'
 folders=json.loads((ROOT/'research-map.html').read_text(encoding='utf-8').split('const folders=')[1].split(';')[0])
 assert len(set(folders))==7
 for base in (DATA, ROOT/'scripts'):
     assert {d.name for d in base.iterdir() if d.is_dir() and not d.name.startswith('_')}==set(folders)|{'shared-final'}
 routes=json.loads((ROOT/'404.html').read_text(encoding='utf-8').split('const routes = ')[1].split(';')[0])
-assert routes=={f'{p.parent.parent.name}/{p.name}':p.relative_to(ROOT).as_posix()
-                for p in [*tables.values(), *(ROOT/'scripts').glob('*/*.py')]}
+# Only files published before the category move have legacy URLs.
+assert len(routes)==75
+for old,new in routes.items():
+    target=ROOT/new
+    assert target.is_file() and old==f'{target.parent.parent.name}/{target.name}',(old,new)
 def rows(name):
     with tables[name].open(encoding='utf-8-sig',newline='') as f:
         return list(csv.DictReader(f))

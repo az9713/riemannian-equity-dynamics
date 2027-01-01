@@ -8,6 +8,10 @@ The research map covers 27 studies of equity returns, risk, portfolio allocation
 
 Two gains survived adjustment across ten tests. Affine averaging reduced average absolute volatility error by 5.77% across three external fund baskets. An intrinsic covariance filter beat its log-coordinate counterpart, although a 63-day rolling estimate beat both. Neither result establishes higher investment returns. The fund baskets were selected retrospectively.
 
+### [Credibility and benchmark sensitivity](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#credibility)
+
+The exploratory follow-up to experiment 10 found a 1.54% average error reduction against a 63-day estimate, with wins in 48 of 120 months. The 95% interval for the saving crossed zero. No practical investment benefit is established. [Replay](scripts/07-generalization/volatility.py) · [Results](data/07-generalization/volatility-summary.csv) · [Monthly basket errors](data/07-generalization/volatility-baskets.csv)
+
 ## Original equity study
 
 Does similarity in joint stock and market risk predict one-year equity returns? This study compares seven US equities over 2022–2026 and separates historical forecasts from conditional valuations for December 2027.
