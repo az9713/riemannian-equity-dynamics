@@ -1,5 +1,7 @@
 # Riemannian equity dynamics
 
+**[Read the final research report](https://az9713.github.io/riemannian-equity-dynamics/final-report.html)** · All 27 studies, including negative results, benchmark sensitivity, uncertainty and limitations.
+
 The research map covers 27 studies of equity returns, risk, portfolio allocation and volatility regimes. The final ten experiments use monthly forecasts from January 2017 through December 2026.
 
 **[Final ten experiments and mathematical derivations](https://az9713.github.io/riemannian-equity-dynamics/methods.html#final-batch)** · [Results](final-tests.csv) · [Reproduction guide](FINAL-DATA.md)
