@@ -1,8 +1,48 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Equity dynamics • Research map</title>
-<style>*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:4vw;background:#0b141d;color:#edf3f6;font:16px/1.55 system-ui}header{border-top:3px solid #6fe0c1;padding:24px 0}h1,h2,h3{line-height:1.2;margin:10px 0}h1{font:normal clamp(34px,5vw,58px)/1.1 Georgia}h2{font-size:23px}p{color:#b9cbd7;max-width:80ch;margin:8px 0}a{color:#88e6ce;text-underline-offset:4px}small{color:#86dbcb;letter-spacing:.09em;font-weight:bold}nav,footer{border-block:1px solid #324450;display:flex;gap:10px;flex-wrap:wrap;padding:14px 0;align-items:center}input,select{font:inherit;background:#152533;color:#ecf3ff;padding:10px;border:1px solid #435762;border-radius:6px;max-width:100%}input{flex:auto;min-width:150px}section{margin:36px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px;margin-top:17px}article{padding:17px;background:#11212e;border-radius:8px;border-top:2px solid #488e91}article[data-status=Proposed]{border-color:#d7b572}article[data-status=Proposed] small{color:#f5cd84}article[data-status=Context]{border-color:#8890a4}article[data-status=Context] small{color:#bbc6df}article p{font-size:15px}article a{font-size:14px}h3{font-size:18px}output{font-size:14px;color:#aec1d1}</style>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:4vw;background:#0b141d;color:#edf3f6;font:16px/1.55 system-ui}header{border-top:3px solid #6fe0c1;padding:24px 0}h1,h2,h3{line-height:1.2;margin:10px 0}h1{font:normal clamp(34px,5vw,58px)/1.1 Georgia}h2{font-size:23px}p{color:#b9cbd7;max-width:80ch;margin:8px 0}a{color:#88e6ce;text-underline-offset:4px}small{color:#86dbcb;letter-spacing:.09em;font-weight:bold}nav,footer{border-block:1px solid #324450;display:flex;gap:10px;flex-wrap:wrap;padding:14px 0;align-items:center}input,select{font:inherit;background:#152533;color:#ecf3ff;padding:10px;border:1px solid #435762;border-radius:6px;max-width:100%}input{flex:auto;min-width:150px}section{margin:36px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:12px;margin-top:17px}article{padding:17px;background:#11212e;border-radius:8px;border-top:2px solid #488e91}article[data-status=Proposed]{border-color:#d7b572}article[data-status=Proposed] small{color:#f5cd84}article[data-status=Context]{border-color:#8890a4}article[data-status=Context] small{color:#bbc6df}article p{font-size:15px}article a{font-size:14px}h3{font-size:18px}output{font-size:14px;color:#aec1d1}html{scroll-padding-top:16px}nav a{padding:5px 8px}table{border-collapse:collapse;width:100%;margin:20px 0;text-align:left;font-size:15px}th,td{padding:12px;border-bottom:1px solid #2b4252;vertical-align:top}th,tfoot{background:#152533}td:first-child{width:31%}#roadmap td:first-child{width:8%}#roadmap td:nth-child(2){width:37%}#overview td:nth-child(n+3){text-align:center}.scroll{overflow:auto}.scroll table{min-width:620px}#catalog,#framework,#evidence,#roadmap{padding-top:25px;border-top:1px solid #385568;margin-top:42px}#catalog{margin-bottom:18px}button{cursor:pointer;border:1px solid #548479;border-radius:6px;padding:10px;font:inherit;background:#153039;color:#b3f6e0}.flow{text-align:center;padding:20px 0}.flow a,.box{display:block;border:1px solid #396257;background:#102832;padding:13px 16px;border-radius:8px;max-width:510px;margin:auto;font-weight:600;text-decoration:none}.flow a:hover,.flow a:focus{border-color:#81dbca}.flow span{display:block;color:#b9cbd7;font-weight:400;font-size:14px}.branches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.branches a{width:100%;height:100%;background:#212c34;border-color:#76644a;color:#f5cd84}.arrow{color:#86dbcb;font-size:22px}strong{color:#9bedd1}#steps a{color:#f5cd84}@media(max-width:620px){.branches{grid-template-columns:1fr}td,th{padding:8px 5px;font-size:14px;overflow-wrap:anywhere}nav a{font-size:14px}#evidence table,#roadmap table{table-layout:fixed}#roadmap th:first-child{width:15%}#evidence th:first-child{width:33%}}</style>
 <header><small>RIEMANNIAN EQUITY DYNAMICS &nbsp; / &nbsp; RESEARCH MAP</small><h1>What does geometry add?</h1><p>Use the research question to navigate the Magnificent Seven studies. Each card represents a study or proposal, grouping related controls and sensitivity checks. The numbered proposals preserve the original roadmap.</p><p><b>Key distinction</b> &nbsp; Estimating risk, predicting changes in risk and turning forecasts into better investments require separate evidence.</p></header>
-<nav aria-label="Filter research"><input id="query" placeholder="Search by topic, model or result" aria-label="Search"><select id="status" aria-label="Status"><option>All stages</option><option>Completed</option><option>Proposed</option><option>Context</option></select><select id="topic" aria-label="Research question"><option>All questions</option></select><output id="count" aria-live="polite"></output></nav><noscript>Enable JavaScript to search the map or open the <a href="methods.html">mathematical appendix</a>.</noscript><main></main>
-<footer><a href="methods.html">Mathematical appendix</a> · <a href="https://github.com/az9713/riemannian-equity-dynamics">Data and code</a><p>Context includes derivations and conditional valuation scenarios. Completed studies share observations. Counting cards does not count independent confirmations.</p></footer>
+<nav aria-label="Research map sections"><a href="#overview">1 · Categories</a><a href="#catalog">2 · Experiments</a><a href="#framework">3 · Framework</a><a href="#evidence">4 · Findings</a><a href="#roadmap">5 · Research priorities</a></nav>
+<section id="overview"><small>01 / OVERVIEW</small><h2>Seven questions organize the research</h2>
+<p>Does the geometry of financial states contain useful predictive information that conventional statistics miss? Each comparison should isolate what geometry adds when both models have the same information.</p>
+<div class="scroll"><table><thead><tr><th>Category</th><th>Question</th><th>Completed</th><th>Proposed</th></tr></thead>
+<tbody id="counts"></tbody><tfoot><tr><th colspan="2">Total studies and proposals</th><td>17</td><td>10</td></tr></tfoot></table></div>
+<p>Two additional context cards group the mathematical foundations and the conditional valuation scenarios. Related checks are grouped with their parent studies. Select a category to filter the catalog.</p></section>
+<div id="catalog"><small>02 / EXPERIMENT CATALOG</small><h2>Explore the studies by question</h2>
+<p>Search the catalog or select a stage. Proposal numbers refer to the original list. The <a href="#roadmap">recommended research order</a> follows the scientific dependencies.</p></div><nav aria-label="Filter research"><input id="query" placeholder="Search by topic, model or result" aria-label="Search"><select id="status" aria-label="Status"><option>All stages</option><option>Completed</option><option>Proposed</option><option>Context</option></select><select id="topic" aria-label="Research question"><option>All questions</option></select><button id="reset">Clear filters</button><output id="count" aria-live="polite"></output></nav><noscript>Enable JavaScript to search the map or open the <a href="methods.html">mathematical appendix</a>.</noscript><main></main>
+<section id="framework"><small>03 / FRAMEWORK</small><h2>From market observations to economic decisions</h2>
+<p>Each layer can succeed or fail independently. The three forecasting tasks in the middle are parallel questions. Select a layer to explore its studies.</p>
+<div class="flow">
+<div class="box">Observable financial data<span>Prices, earnings, options and credit</span></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<a data-cat="0" href="#catalog">I · Mathematical representation<span>Geometry and coordinates</span></a>
+<div class="arrow" aria-hidden="true">↓</div>
+<a data-cat="2" href="#catalog">III · Latent state estimation<span>Filtering and noise reduction</span></a>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="branches"><a data-cat="1" href="#catalog">II · Returns<span>Expected price movement</span></a><a data-cat="3" href="#catalog">IV · Risk<span>Probability distributions</span></a><a data-cat="4" href="#catalog">V · Regimes<span>Structural transitions</span></a></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<a data-cat="5" href="#catalog">VI · Economic decision making<span>Allocation and risk management</span></a>
+<div class="arrow" aria-hidden="true">↓</div>
+<a data-cat="6" href="#catalog">VII · External validation<span>Generalization and replication</span></a>
+</div><p>Machine learning can operate at every layer. For example, a model can estimate volatility more accurately yet prescribe nearly identical portfolio weights. This makes it important to test the forecast and the investment decision separately.</p></section>
+<section id="evidence"><small>04 / FINDINGS</small><h2>Where has geometry earned its place?</h2>
+<p>The strongest evidence concerns volatility estimation. The specific benchmark and loss function matter. Select a research objective to inspect the evidence.</p>
+<table><thead><tr><th>Objective</th><th>Evidence to date</th></tr></thead><tbody>
+<tr><td><a href="methods.html#dimensions">Represent financial states</a></td><td>Mathematically established for the chosen state and metric. Forecast accuracy remains an empirical question.</td></tr>
+<tr><td><a href="methods.html#market-test">Predict individual stock returns</a></td><td>Inconclusive. Group growth reduced average error by 3.03%, with a one-sided p-value of 0.147.</td></tr>
+<tr><td><a href="methods.html#decade-test">Improve earnings-revision forecasts</a></td><td>Inconclusive. Only 12 scored dates have genuine analyst revisions. The two decade-long checks use different earnings signals.</td></tr>
+<tr><td><a href="methods.html#risk-evidence">Estimate volatility</a></td><td><strong>Significant against selected controls.</strong> The geodesic cut absolute error by 2.73% against arithmetic averaging, with adjusted p = 0.00738.</td></tr>
+<tr><td><a href="methods.html#risk-checks">Estimate joint covariance</a></td><td>Mixed. The primary covariance score improved against single windows and exponential weighting. Arithmetic blending remained competitive.</td></tr>
+<tr><td><a href="methods.html#rt-evidence">Predict regime transitions</a></td><td>Inconclusive. The market gain from velocity reversed at nearby thresholds.</td></tr>
+<tr><td><a href="methods.html#port-tests">Reduce portfolio volatility</a></td><td><strong>Significant against equal weights.</strong> Risk fell by 4.85 percentage points, with adjusted p = 0.00024. The arithmetic portfolio produced almost identical risk.</td></tr>
+<tr><td><a href="methods.html#vt-inference">Improve risk-adjusted returns</a></td><td>Inconclusive for both <a href="methods.html#port-performance">allocation</a> and volatility targeting. Neither established a reliable Sharpe ratio improvement.</td></tr>
+<tr><td><a href="#roadmap">Generalize across markets</a></td><td>Untested. Retrospective selection of the seven stocks limits generalization.</td></tr>
+</tbody></table><p>An inconclusive result leaves uncertainty about the size and direction of the effect. The studies share observations, and their reported statistical corrections apply within the specified test families.</p></section>
+<section id="roadmap"><small>05 / RESEARCH PRIORITIES</small><h2>Which experiment should come next?</h2>
+<p>Start by challenging the metric and testing whether the findings transfer. Improve the measurement of market states before fitting flexible models. Select a proposal to see its question in the catalog.</p>
+<table><thead><tr><th>Order</th><th>Original proposal</th><th>Why now?</th></tr></thead><tbody id="steps"></tbody></table>
+<h3>The hypothesis tying the program together</h3>
+<p>When inputs and evaluation criteria are held fixed, can intrinsic financial geometry deliver better forecasts and economic decisions than conventional models? Preserve negative results, freeze the main test before evaluation and use untouched data to check promising findings.</p>
+<a href="#overview">Return to the seven categories ↑</a></section><footer><a href="methods.html">Mathematical appendix</a> · <a href="https://github.com/az9713/riemannian-equity-dynamics">Data and code</a><p>Context includes derivations and conditional valuation scenarios. Completed studies share observations. Counting cards does not count independent confirmations.</p></footer>
 <script>
 const groups=[
 ["Representation","How should we measure the distance between market states?",[
@@ -46,7 +86,45 @@ for(const [i,[name,question,items]] of groups.entries()){
 topic.add(new Option(name,name));const sec=document.createElement('section');sec.dataset.name=name;
 sec.innerHTML='<small>0'+(i+1)+' / '+name.toUpperCase()+'</small><h2>'+question+'</h2><div class="grid"></div>';main.append(sec);
 for(const [id,title,note,link] of items){const el=document.createElement('article');el.dataset.status=typeof id==='number'?'Proposed':id;
-el.innerHTML='<small>'+(typeof id==='number'?'PROPOSED · #'+id:id.toUpperCase())+'</small><h3>'+title+'</h3><p>'+note+'</p>'+(link?'<a href="'+(link==='index'?'index.html':'methods.html#'+link)+'">Open study ↗</a>':'');sec.querySelector('.grid').append(el)}}
-function draw(){let n=0;for(const s of main.children){let m=0;for(const a of s.querySelectorAll('article')){a.hidden=!!((topic.selectedIndex&&s.dataset.name!==topic.value)||($('#status').selectedIndex&&a.dataset.status!==$('#status').value)||!(s.dataset.name+' '+s.querySelector('h2').textContent+' '+a.textContent).toLowerCase().includes($('#query').value.toLowerCase().trim()));if(!a.hidden)m++}s.hidden=!m;n+=m}$('#count').textContent=n+' entries'}
+el.innerHTML='<small>'+(typeof id==='number'?'PROPOSED · #'+id:id.toUpperCase())+'</small> <h3>'+title+'</h3><p>'+note+'</p>'+(link?'<a href="'+(link==='index'?'index.html':'methods.html#'+link)+'">Open study ↗</a>':'');sec.querySelector('.grid').append(el)}}
+const categories=[
+["Representation and geometry","Differential geometry, information geometry and optimal transport","A mathematically elegant distance can perform poorly on a particular economic task. Inspect the five-dimensional state, the hyperbolic shape space and the sensitivity of neighboring geodesics."],
+["Return prediction","Financial economics, econometrics and pattern recognition","Similar risk structures need not imply similar future returns. Expected returns and covariance describe different properties of the process."],
+["Signal extraction and statistical estimation","Bayesian inference, estimation theory and signal processing","Weak signals can disappear under estimation noise. Filtering helps distinguish poor measurement from a lack of predictive information."],
+["Risk and probability distributions","Probability, stochastic calculus and statistical physics","The strongest gains concern volatility against selected benchmarks. Dependence and tail risk require separate tests."],
+["Market regime transitions","Dynamical systems, network science and topology","Recognizing a shock after it starts differs from anticipating its onset. Phase transitions, synchronization, collective modes, critical phenomena and symmetry breaking suggest testable early-warning signals."],
+["Portfolio optimization and economic value","Operations research, optimization and decision theory","Forecast improvements may not change investment decisions. Evaluate promising models here after costs, including a comparison with simple equal weighting."],
+["Machine learning and generalization","Artificial intelligence, statistical learning theory and scientific methodology","The biggest open question is whether the findings extend beyond seven companies selected in hindsight. Keep independent data for replication."]];
+const order=[
+[8,"Alternative geometries","Identify which metric works best for each objective."],
+[10,"External validation","Test whether results transfer to new assets and historically selected universes."],
+[4,"Riemannian Kalman filtering","Reduce measurement noise before estimating derivatives."],
+[2,"Multiscale dynamics","Identify the observation horizons that carry useful information."],
+[3,"Spectral geometry","Check whether collective behavior signals lost diversification."],
+[1,"Implied volatility","Add forward-looking information and isolate its contribution."],
+[5,"Information geometry","Capture non-Gaussian behavior and tail risk."],
+[7,"Stochastic differential equations","Model the probabilistic evolution of future risk."],
+[6,"Persistent homology","Investigate structural reorganization across a larger universe."],
+[9,"Geometric deep learning","Learn nonlinear relationships once data and baselines are adequate."]];
+for(const [i,[name,question,items]] of groups.entries()){
+ const n=items.filter(x=>x[0]==='Completed').length, m=items.filter(x=>typeof x[0]==='number').length;
+ $('#counts').insertAdjacentHTML('beforeend','<tr><td><a href="#catalog" data-cat="'+i+'">'+['I','II','III','IV','V','VI','VII'][i]+' · '+categories[i][0]+'</a></td><td>'+question+'</td><td>'+n+'</td><td>'+m+'</td></tr>');
+ const sec=main.children[i];
+ sec.querySelector('small').textContent=['I','II','III','IV','V','VI','VII'][i]+' / '+categories[i][0].toUpperCase();
+ sec.querySelector('h2').insertAdjacentHTML('afterend','<p><b>'+categories[i][1]+'</b></p><p>'+categories[i][2]+'</p>');
+ if(i===0)sec.querySelector('article').insertAdjacentHTML('beforeend','<p><a href="methods.html#hyperbolic-plane">Hyperbolic shape</a> · <a href="methods.html#curvature-derivation">Curvature</a> · <a href="methods.html#jacobi">Jacobi equation</a></p>');
+}
+for(const [i,[id,name,reason]] of order.entries()){
+ $('#steps').insertAdjacentHTML('beforeend','<tr><td>'+(i+1)+'</td><td><a href="#catalog" data-proposal="'+id+'">#'+id+' · '+name+'</a></td><td>'+reason+'</td></tr>');
+}
+function resetFilters(){$('#query').value='';$('#status').selectedIndex=0;topic.selectedIndex=0}
+document.querySelectorAll('[data-cat],[data-proposal]').forEach(a=>a.onclick=()=>{
+ resetFilters();
+ if(a.dataset.cat!==undefined)topic.selectedIndex=Number(a.dataset.cat)+1;
+ else {$('#status').value='Proposed';$('#query').value='#'+a.dataset.proposal}
+ draw();
+});
+$('#reset').onclick=()=>{resetFilters();draw()};
+function draw(){let n=0;const query=$('#query').value.toLowerCase().trim();for(const s of main.children){let m=0;for(const a of s.querySelectorAll('article')){a.hidden=!!((topic.selectedIndex&&s.dataset.name!==topic.value)||($('#status').selectedIndex&&a.dataset.status!==$('#status').value)||(/^#[0-9]+$/.test(query)?!a.querySelector('small').textContent.endsWith(' '+query):!(s.dataset.name+' '+s.querySelector('small').textContent+' '+s.querySelector('h2').textContent+' '+a.textContent).toLowerCase().includes(query)));if(!a.hidden)m++}s.hidden=!m;n+=m}$('#count').textContent=n+' entries'}
 document.querySelectorAll('input,select').forEach(e=>e.oninput=draw);draw()
 </script></html>
