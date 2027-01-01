@@ -75,3 +75,7 @@
 !/benchmark-tests.csv
 !/benchmark-results.csv
 !/market-tests.csv
+!/risk_decade.py
+!/risk-decade-inputs.csv
+!/risk-decade-tests.csv
+!/risk-decade-results.csv
