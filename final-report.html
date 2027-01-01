@@ -10,11 +10,11 @@
 <body id="top"><div class="top"><b>Riemannian equity dynamics</b><span><a href="research-map.html">Research map</a><a href="methods.html">Methods</a><a href="index.html">Company studies</a></span></div>
 <main><header><div class="kicker">Final research report &nbsp; / &nbsp; 28 experiments &nbsp; / &nbsp; Evidence through December 2026</div>
 <h1>Where financial geometry helped</h1>
-<aside><p><strong>Experiment 28 · Project conclusion.</strong> After past-only calibration, adding the leading curvature term to the flat forecast reduced volatility error by 0.034%. The difference was statistically inconclusive. No reliable investment advantage was demonstrated. <a href="#curvature">Read the closing experiment and derivation</a>.</p></aside>
+<aside><p><strong>Experiment 28 · Project conclusion.</strong> After past-only calibration, adding the leading curvature term to the flat forecast reduced volatility error by 0.034%. The difference was statistically inconclusive. No reliable investment advantage was demonstrated. <a href="#curvature">Read the closing experiment and derivation</a> or <a href="#retrospective">see what first principles could predict</a>.</p></aside>
 <p class="lead">Across three fund baskets the affine blend cut average volatility error by 5.77% versus arithmetic averaging. Against a simple 63-day estimate the saving fell to <a href="#benchmarks">1.54% and was statistically inconclusive</a>. It did not establish a reliable advantage in stock selection, market timing or risk-adjusted returns.</p>
 <div class="stats"><div><strong>2 of 10</strong><span>Batch comparisons passed the 5% threshold after correcting for multiple tests.</span></div><div><strong>5.77%</strong><span>Lower average volatility error than arithmetic averaging across 21 external funds.</span></div><div><strong>0 of 12</strong><span>Sharpe ratio comparisons passed correction across the two portfolio studies, each with its own test family.</span></div></div>
 <p>The core sample comprises the Magnificent Seven, Apple, Amazon, Alphabet, Meta Platforms, Microsoft, Nvidia and Tesla. The main decade covers January 2017 through December 2026. Earlier studies used shorter windows. The <a href="research-map.html">research map</a> groups related controls and sensitivity checks into 28 experiments across 17 earlier studies, a batch of 10 and the closing curvature test. They reuse observations, so the count is a catalog of questions, not a count of independent replications.</p></header>
-<nav aria-label="Report sections"><a href="#results">01 &nbsp; Batch of ten</a><a href="#transfer">02 &nbsp; External validation</a><a href="#filter">03 &nbsp; Filtering</a><a href="#program">04 &nbsp; Entire program</a><a href="#audit">05 &nbsp; Verification and limits</a><a href="#credibility">06 &nbsp; Credibility and benchmarks</a><a href="#curvature">07 &nbsp; Experiment 28</a></nav>
+<nav aria-label="Report sections"><a href="#results">01 &nbsp; Batch of ten</a><a href="#transfer">02 &nbsp; External validation</a><a href="#filter">03 &nbsp; Filtering</a><a href="#program">04 &nbsp; Entire program</a><a href="#audit">05 &nbsp; Verification and limits</a><a href="#credibility">06 &nbsp; Credibility and benchmarks</a><a href="#curvature">07 &nbsp; Experiment 28</a><a href="#retrospective">08 &nbsp; Retrospective</a></nav>
 <section id="results"><div class="kicker">01 / Ten-experiment batch</div><h2>Ten tests of what geometry adds</h2>
 <p>A <strong>covariance matrix</strong> records how much each asset varies and how pairs move together. A Riemannian metric specifies how to measure distance and move between valid matrices. The research question is whether that choice improves forecasts when the information, date and competing method are held as comparable as possible.</p>
 <p>Each row compares a candidate with a specified control. <strong>Gain</strong> is the percentage reduction in average loss relative to the control. A negative value means the candidate had larger errors. Loss units differ between rows. Wins count months with lower loss. The final column gives the one-sided p-value after Holm correction for ten comparisons. A p-value measures how unusual the observed advantage would be under equal accuracy, given the test assumptions. It is not the probability that a model is correct.</p>
@@ -262,5 +262,84 @@
 <p>The primary estimate is tiny relative to a 5.108-point forecast error. Its interval gives a sense of the small effects compatible with this procedure. No economic equivalence margin was set. These historical results cannot establish a universal zero effect. The test covers one weight, one expansion point, a particular calibration rule and marginal volatility loss. It does not measure joint tail risk, net portfolio returns or future performance. A deterministic nonlinear rule can reproduce the same mapping without using geometric language.</p>
 <p>Run <code>python scripts/07-generalization/curvature.py</code> with NumPy and pandas from the repository root. It reuses the <a href="scripts/07-generalization/volatility.py">benchmark functions</a>, checks five raw monthly loss series against the earlier replay and verifies the two saved tables. Add <code>--write</code> only to regenerate them.</p>
 <div class="files"><a href="docs/curvature-protocol.md">Design</a> · <a href="https://github.com/az9713/riemannian-equity-dynamics/blob/main/scripts/07-generalization/curvature.py">Read code</a> · <a href="scripts/07-generalization/curvature.py">Download code</a> · <a href="data/shared-final/final-matrices.csv">Input matrices</a> · <a href="data/07-generalization/curvature-monthly.csv">Monthly losses</a> · <a href="data/07-generalization/curvature-tests.csv">Seven tests</a></div>
+</section>
+<section id="retrospective"><div class="kicker">08 / Retrospective · All 28 experiments</div>
+<h2>Could we have anticipated the negative result?</h2>
+<p class="lead"><strong>We had good reasons for skepticism. We still needed the comparison.</strong> Mathematics predicted that the affine blend would lower the forecast relative to arithmetic averaging. It could not tell us which forecast would be closer to realized volatility. That distinction explains both the early success and the value of experiment 28.</p>
+<p><a href="#foreseeable">First principles</a> · <a href="#measured">What required data</a> · <a href="#inductive">Why geometry could help</a> · <a href="#sequence">A shorter design</a> · <a href="#contribution">Revised assessment</a></p>
+
+<h3 id="foreseeable">1. What first principles could tell us</h3>
+<h4>Information cannot increase through a fixed transformation</h4>
+<p>Let H be all observations available at the forecast date, including any training information used to choose the transformation. Let T be a future outcome, such as next month’s volatility or return. Let Z = f(H) be a deterministic geometric representation. Write I for mutual information, a measure of statistical dependence, and the vertical bar for conditioning on known information. Assume the information quantities below are finite.</p>
+<ol>
+<li>Apply the <a href="https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=23">mutual information chain rule</a> to the pair (H, Z), once starting with H and once starting with Z.</li>
+<li>Knowing H determines Z. Therefore I(Z; T | H) = 0. Expanding in both orders gives the following identity.</li>
+</ol>
+<aside><p>I((H, Z); T) = I(H; T) + I(Z; T | H)<br>
+= I(Z; T) + I(H; T | Z).</p>
+<p><strong>I(H; T) − I(Z; T) = I(H; T | Z) ≥ 0.</strong></p></aside>
+<p>The conditional mutual information on the right is an average divergence between conditional distributions and cannot be negative. This proves the data processing inequality here. Equality holds if Z retains all information in H relevant to T, including when the transformation is invertible. For example, the matrix logarithm can be inverted by exponentiation on positive-definite covariances. A method can still make <em>better use</em> of information than a particular benchmark. The inequality alone predicts no ranking between two estimators.</p>
+
+<h4>A metric gives distances. Forecasting requires dynamics.</h4>
+<p>In general relativity, field equations relate spacetime geometry to matter and energy. Under ideal free fall a test particle follows a <a href="https://www.einstein-online.info/en/explandict/geodesic/">geodesic</a>. In this project, we selected a financial metric for properties such as invariance under changes of coordinates. That choice supplies a distance and a way to interpolate between two known states.</p>
+<p>Consider two possible markets starting at the same covariance. In one the covariance stays constant. In the other it moves toward a long-run level. Both processes can live on the same manifold. Neither the metric nor the geodesic equation chooses between them, supplies an initial velocity, or assigns probabilities to shocks. A Jacobi field describes separation of nearby geodesics once that motion is assumed. Its growth alone gives no probability of a market regime change.</p>
+
+<h4>Curvature enters at higher order near the identity</h4>
+<p>Return to the <a href="#curvature">derivation in experiment 28</a>. Let X and Y be the long- and short-window covariance logarithms, w the short-window weight, and [U,V] = UV − VU the commutator of matrices U and V. Write L for the flat log blend and D for its leading curvature correction. Let ε be a positive scale that shrinks both log inputs toward zero, taking both covariance matrices toward the identity.</p>
+<aside><p>L = (1 − w)X + wY<br>D = w(1 − w)[Y − X,[X,Y]] / 12</p>
+<p>L(εX, εY) = εL<br>[εX, εY] = ε²[X,Y]<br>D(εX, εY) = ε³D</p></aside>
+<p>Each commutator is linear in each argument. The inner one contributes two factors of ε and the outer difference contributes a third. Let ‖·‖ denote the square root of the sum of squared entries. If L is nonzero, the relative size of the cubic correction is exactly</p>
+<aside><p>‖ε³D‖ / ‖εL‖ = ε² ‖D‖ / ‖L‖.</p></aside>
+<p>Halving ε quarters the relative correction. This gives a reason to expect a weak effect near the identity, especially when the matrices almost commute. If L nearly cancels or the observations lie far from the expansion point, this argument gives little guidance about size. A bound on a log-matrix difference also does not determine the sign of a change in forecast error.</p>
+
+<h4>Lower forecasts offer a simpler explanation</h4>
+<p>As <a href="#mechanism">proved above</a>, the affine blend is no larger than the arithmetic blend in positive-semidefinite order. For the same asset, let g be the affine volatility forecast, a the arithmetic forecast and r the realized volatility. When g &lt; a, the difference of squared errors factors as follows.</p>
+<aside><p>(a − r)² − (g − r)² = (a − g)(a + g − 2r).</p></aside>
+<p>The first factor is positive. Squaring preserves the ordering of absolute errors, so the affine forecast wins exactly when r lies below the midpoint (a + g)/2. If both methods overpredict, the lower one automatically wins. If both underpredict, it loses. If the forecasts coincide, they tie. This is why the <a href="#confounding">bias explanation</a> deserved an early test. The inequality predicts the ordering of forecasts. The data determine how often the realization falls on each side and by how much.</p>
+
+<h3 id="measured">2. What required empirical evidence?</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Predictions from theory and observed results"><table><thead><tr><th>Question</th><th>What was knowable in advance?</th></tr></thead><tbody>
+<tr><td>Could transforming the data add information?</td><td>No, given the same complete inputs. This follows from the chain rule.</td></tr>
+<tr><td>Would curvature change the blend?</td><td>The leading term is cubic and vanishes for commuting inputs. Its observed forecasting value was unknown.</td></tr>
+<tr><td>Would the affine forecast be lower?</td><td>It could be lower or equal for fixed weights. Greater accuracy was uncertain.</td></tr>
+<tr><td>Would return prediction prove difficult?</td><td>A reasonable prior. The observed 11.62% increase in historical matching error versus an unchanged price required data.</td></tr>
+<tr><td>How large was the raw advantage?</td><td>The <a href="#transfer">external comparison</a> measured a 5.77% reduction in average error and 99 wins in 120 months.</td></tr>
+<tr><td>Would calibration reverse the ranking?</td><td>Arithmetic edged ahead by 0.049 annualized percentage point after median correction. The reversal was inconclusive.</td></tr>
+<tr><td>How much did the cubic term add?</td><td>Measured error fell by 0.034%, with 60 wins in 120 months and a two-sided p-value of 0.658. None of seven contrasts survived correction.</td></tr>
+<tr><td>Would better estimates improve investing?</td><td>None of 12 Sharpe ratio comparisons passed their respective corrections. Theoretical skepticism could not establish that outcome.</td></tr>
+</tbody></table></div>
+<p>The 5.77% and 0.034% figures use different controls. The former compares full affine and arithmetic forecasts before calibration. The latter adds one term to a calibrated flat log forecast. Subtracting the percentages would give no valid estimate of how much of the original gain bias explained.</p>
+
+<h3 id="inductive">3. Why geometry could still have helped</h3>
+<p>A mathematical constraint can help a model learn from limited data. For example, a model that respects rotations can reuse observations across orientations of a physical object. The financial analogue is a covariance rule that respects changes of basis. Such constraints can reduce sensitivity to the training sample. They can also introduce error when the assumed symmetry does not fit the task.</p>
+<p>For a precise illustration under squared loss, fix a predictor value x. Let m be the conditional mean of the target T at x, F the fitted prediction at x across random training samples, and μ the average of F. Let E denote expectation at this fixed x and Var denote variance. Assume finite second moments and that the test residual T − m is uncorrelated with F.</p>
+<ol><li>Insert and subtract the two means to obtain T − F = (T − m) + (m − μ) + (μ − F).</li>
+<li>Square the sum and take expectations. Both centered terms have zero mean, so their cross products with the constant m − μ vanish. Their mutual cross product averages to zero by the assumption above.</li>
+<li>The three remaining squared terms give the <a href="https://www.cs.cornell.edu/courses/cs6210/2025fa/lec/2025-10-06.pdf">bias–variance decomposition</a>.</li></ol>
+<aside><p>E[(T − F)²] = Var(T | x) + (m − μ)² + Var(F).</p><p>Expected squared error = irreducible noise + squared bias + estimation variance.</p></aside>
+<p>Geometry can improve accuracy if the reduction in estimation variance exceeds any added squared bias. This illustrates a possibility, with no assumption that financial observations are independent. Dependence can invalidate the cross-term assumption. Experiment 28 scored <strong>absolute</strong> error, which targets a conditional median. Its measured results do not decompose into the three terms above.</p>
+
+<h3 id="sequence">4. Did the central question require 28 experiments?</h3>
+<p>Probably fewer. In hindsight, six steps could have tested the central claim more directly. This is a retrospective design, not six additional results.</p>
+<ol><li><strong>Establish competitive baselines.</strong> Include a recent rolling estimate and standard statistical forecasts from the beginning.</li>
+<li><strong>Match the inputs.</strong> Compare arithmetic, flat log and affine rules using identical windows, weights and targets.</li>
+<li><strong>Correct forecast bias.</strong> Give each rule the same opportunity to learn from past residuals only.</li>
+<li><strong>Isolate curvature.</strong> Add the leading term alone and separately compare the exact affine blend. Move the decisive comparison in experiment 28 to this stage.</li>
+<li><strong>Check transfer.</strong> Freeze the design before testing independent periods and markets. The three historical baskets shared dates and exposures, so they provide only partial evidence.</li>
+<li><strong>Test economic value.</strong> Specify a minimum worthwhile benefit and compare implementable decisions after turnover, trading and financing costs.</li></ol>
+<p>The broader program answered other questions about returns, earnings revisions, regime changes, filtering and portfolio choices. That breadth helped identify where the argument failed. It did not provide 28 independent replications of one hypothesis.</p>
+
+<h3 id="contribution">5. Revised assessment of the scientific contribution</h3>
+<p>This assessment concerns what the project contributed. The <a href="#ratings">earlier credibility ratings</a> concern how much confidence to place in the evidence. A familiar theorem can be highly reliable while contributing little new mathematics.</p>
+<div class="scroll"><table><thead><tr><th>Contribution</th><th>Assessment after experiment 28</th></tr></thead><tbody>
+<tr><td>New mathematical theory</td><td>Minimal. The project applied established geometry and derived a testable correction for this setting.</td></tr>
+<tr><td>Financial law</td><td>None established. The metric supplies no independently validated market dynamics.</td></tr>
+<tr><td>Novel predictive capability</td><td>None established beyond competitive calibrated controls in the closing test.</td></tr>
+<tr><td>Empirical measurement</td><td>Meaningful. The estimates quantify how the advantage changed with the benchmark and calibration.</td></tr>
+<tr><td>Testing a competing explanation</td><td>The strongest contribution. The project identified systematic forecast lowering, tested past-only correction and isolated the leading curvature term.</td></tr>
+<tr><td>Educational and methodological value</td><td>High. The derivations and paired replays make the distinction between a mathematical property and an empirical advantage reproducible.</td></tr>
+<tr><td>Potential as a negative-results paper</td><td>Moderate. The controls are informative. Retrospective selection, repeated exploration and the shared decade constrain generalization. Publication priority has not been established.</td></tr>
+</tbody></table></div>
+<p class="verdict">The result worth preserving is the change in the evidence when the comparison became more demanding. The geometric rule lowered forecasts as expected. Once each rule could correct its own past errors, the closing test found no reliable incremental value from the curvature term. That finding is specific to these forecasts and this sample.</p>
 </section>
 <footer><a href="#top">Back to the report opening</a><a href="research-map.html">Browse all 28 experiments</a><a href="methods.html#final-batch">Review the ten batch experiments</a></footer></main></body></html>

@@ -2,6 +2,12 @@
 
 **[Read the final research report](https://az9713.github.io/riemannian-equity-dynamics/final-report.html)** · All 28 experiments, including negative results, benchmark sensitivity, uncertainty and limitations.
 
+### [Could we have anticipated the negative result?](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#retrospective)
+
+The mathematics predicted a lower or equal volatility forecast for the affine blend relative to arithmetic averaging. It could not predict which would be more accurate. The strongest contribution was testing whether systematic overprediction could explain the apparent geometric advantage, then isolating the leading curvature term after calibration.
+
+The retrospective covers [first principles](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#foreseeable), [what required data](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#measured), [why geometry could help](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#inductive), [a shorter research design](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#sequence) and the [revised scientific assessment](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#contribution).
+
 ### [Experiment 28 · Does curvature itself help?](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#curvature)
 
 Adding the leading curvature term to a full log-Euclidean volatility forecast after trailing median calibration saved 0.00176 annualized percentage points (0.034%). It won 60 of 120 months. The two-sided block-bootstrap p-value was 0.658. None of seven contrasts survived Holm correction. This closes the project without establishing an investment advantage.
