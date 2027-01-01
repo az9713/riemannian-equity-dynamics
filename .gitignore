@@ -43,3 +43,6 @@
 !/yearly-errors.csv
 !/jacobi.py
 !/jacobi-tests.csv
+!/calibration.py
+!/calibration-tests.csv
+!/market-annual.csv
