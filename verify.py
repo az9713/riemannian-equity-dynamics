@@ -53,6 +53,22 @@ for f in [*ROOT.glob('*.html'), *(ROOT/'companies').glob('*.html')]:
     d=Links()
     d.feed(f.read_text(encoding='utf-8'))
     pages[f.relative_to(ROOT).as_posix()]=d
+# The catalog builds its study cards in the browser. Check the source data too.
+catalog=(ROOT/'research-map.html').read_text(encoding='utf-8')
+groups,_=json.JSONDecoder().raw_decode(catalog.split('const groups=',1)[1])
+cards=[card for _,_,items in groups for card in items]
+stages=[card[0] for card in cards]
+assert [stages.count(s) for s in ('Completed','Closing','Context')]==[17,1,2]
+assert sorted(s for s in stages if isinstance(s,int))==list(range(1,11))
+assert len(cards)==30 and len(groups)==7
+for stage,_,_,link in cards:
+    if link and link!='index':
+        page='final-report.html' if stage=='Closing' else 'methods.html'
+        assert link in pages[page].ids,(page,link)
+for name in ['README.md','index.html','research-map.html','final-report.html','methods.html']:
+    text=(ROOT/name).read_text(encoding='utf-8')
+    assert '28 experiments' in text and 'experiment 28' in text.lower(),name
+    assert not re.search(r'\b27 (?:completed |original )?(?:experiments|studies)',text),name
 for k,d in pages.items():
     for url in d.links:
         if url.startswith(('https://','http://')):continue

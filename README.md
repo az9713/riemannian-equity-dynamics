@@ -1,18 +1,20 @@
 # Riemannian equity dynamics
 
-**[Read the final research report](https://az9713.github.io/riemannian-equity-dynamics/final-report.html)** · The original 27 studies and the closing curvature experiment, including negative results, benchmark sensitivity, uncertainty and limitations.
+**[Read the final research report](https://az9713.github.io/riemannian-equity-dynamics/final-report.html)** · All 28 experiments, including negative results, benchmark sensitivity, uncertainty and limitations.
 
-### [Closing experiment · Does curvature itself help?](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#curvature)
+### [Experiment 28 · Does curvature itself help?](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#curvature)
 
 Adding the leading curvature term to a full log-Euclidean volatility forecast after trailing median calibration saved 0.00176 annualized percentage points (0.034%). It won 60 of 120 months. The two-sided block-bootstrap p-value was 0.658. None of seven contrasts survived Holm correction. This closes the project without establishing an investment advantage.
 
 [Design](docs/curvature-protocol.md) · [Code](scripts/07-generalization/curvature.py) · [Monthly losses](data/07-generalization/curvature-monthly.csv) · [Tests](data/07-generalization/curvature-tests.csv)
 
-The research map covers 27 studies of equity returns, risk, portfolio allocation and volatility regimes. The final ten experiments use monthly forecasts from January 2017 through December 2026.
+A **[confounding mechanism](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#confounding)** is an alternative explanation mixed into the comparison. The affine rule lowers volatility forecasts relative to arithmetic averaging. When both tend to overpredict, lowering the forecast can improve accuracy even without useful information from curvature. After separate bias corrections, arithmetic edged ahead by 0.049 percentage point. That reversal was inconclusive.
 
-**[Final ten experiments and mathematical derivations](https://az9713.github.io/riemannian-equity-dynamics/methods.html#final-batch)** · [Results](data/shared-final/final-tests.csv) · [Reproduction guide](docs/FINAL-DATA.md)
+The [interactive map](https://az9713.github.io/riemannian-equity-dynamics/research-map.html) covers 28 experiments. The 17 earlier studies, ten-experiment batch and closing study share observations. The ten batch proposals and experiment 28 use January 2017 through December 2026 and have separate multiple-testing corrections.
 
-Two gains survived adjustment across ten tests. Affine averaging reduced average absolute volatility error by 5.77% across three external fund baskets. An intrinsic covariance filter beat its log-coordinate counterpart, although a 63-day rolling estimate beat both. Neither result establishes higher investment returns. The fund baskets were selected retrospectively.
+**[Ten-experiment batch and mathematical derivations](https://az9713.github.io/riemannian-equity-dynamics/methods.html#final-batch)** · [Results](data/shared-final/final-tests.csv) · [Reproduction guide](docs/FINAL-DATA.md)
+
+Two gains survived adjustment across the ten batch tests. Before bias calibration, affine averaging reduced average absolute volatility error by 5.77% across three external fund baskets. An intrinsic covariance filter beat its log-coordinate counterpart, although a 63-day rolling estimate beat both. Neither result establishes higher investment returns. The fund baskets were selected retrospectively.
 
 ### [Credibility and benchmark sensitivity](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#credibility)
 
@@ -51,9 +53,9 @@ The four overview pages stay at the top level. Run the commands below from the r
 
 ### Find an experiment
 
-Directory numbers follow the [interactive research map](https://az9713.github.io/riemannian-equity-dynamics/research-map.html). The final ten share one runner and ledger because the significance correction spans all ten tests. Each category guide links to its part of the analysis.
+Directory numbers follow the [interactive research map](https://az9713.github.io/riemannian-equity-dynamics/research-map.html). The ten batch studies share one runner and ledger because the significance correction spans all ten tests. Each category guide links to its part of the analysis.
 
-| Map category | Data | Scripts and guide | Final experiment numbers |
+| Map category | Data | Scripts and guide | Batch proposals and closing study |
 | --- | --- | --- | --- |
 | I · Representation and geometry | [Data](data/01-geometry/) | [Guide](scripts/01-geometry/) | 8 |
 | II · Return prediction | [Data](data/02-returns/) | [Guide](scripts/02-returns/) | — |
@@ -61,8 +63,8 @@ Directory numbers follow the [interactive research map](https://az9713.github.io
 | IV · Risk and probability distributions | [Data](data/04-risk/) | [Guide](scripts/04-risk/) | 2, 5, 7 |
 | V · Market regime transitions | [Data](data/05-regimes/) | [Guide](scripts/05-regimes/) | 1, 3, 6 |
 | VI · Portfolio optimization and economic value | [Data](data/06-portfolios/) | [Guide](scripts/06-portfolios/) | — |
-| VII · Machine learning and generalization | [Data](data/07-generalization/) | [Guide](scripts/07-generalization/) | 9, 10 |
-| Shared final batch | [Data](data/shared-final/) | [Guide](scripts/shared-final/) | 1–10 |
+| VII · Machine learning and generalization | [Data](data/07-generalization/) | [Guide](scripts/07-generalization/) | 9, 10 and [experiment 28](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#curvature) |
+| Shared ten-experiment batch | [Data](data/shared-final/) | [Guide](scripts/shared-final/) | 1–10 |
 
 ## Data and checks
 
