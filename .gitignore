@@ -84,3 +84,7 @@
 !/allocation-ledger.csv
 !/allocation-summary.csv
 !/allocation-tests.csv
+!/targeting.py
+!/targeting-ledger.csv
+!/targeting-summary.csv
+!/targeting-tests.csv
