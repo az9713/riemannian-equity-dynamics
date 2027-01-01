@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parent
 DATA=ROOT/'data'
 T=set("AAPL AMZN GOOGL META MSFT NVDA TSLA".split())
 tables={f.name:f for f in DATA.glob('*/*.csv')}
-assert len(tables)==len(list(DATA.rglob('*.csv')))==58, 'Missing, misplaced or duplicate table'
+assert len(tables)==len(list(DATA.rglob('*.csv')))==60, 'Missing, misplaced or duplicate table'
 folders=json.loads((ROOT/'research-map.html').read_text(encoding='utf-8').split('const folders=')[1].split(';')[0])
 assert len(set(folders))==7
 for base in (DATA, ROOT/'scripts'):
@@ -26,6 +26,18 @@ def rows(name):
         return list(csv.DictReader(f))
 def near(x,y):
     assert isclose(float(x),float(y),rel_tol=1e-8,abs_tol=3e-7),(x,y)
+# Independently reconcile the closing report with its monthly losses.
+monthly=rows('curvature-monthly.csv')
+tests=rows('curvature-tests.csv')
+assert len(tests)==7 and [r['month'] for r in monthly]==[f'{y}-{m:02}' for y in range(2017,2027) for m in range(1,13)]
+for test in tests:
+    prefix=test['mode']+'_'
+    gaps=[float(r[prefix+test['control']])-float(r[prefix+test['candidate']]) for r in monthly]
+    near(mean(gaps),test['gain'])
+    near(mean(gaps[:60]),test['first'])
+    near(mean(gaps[60:]),test['second'])
+    assert sum(g>0 for g in gaps)==int(test['wins'])
+    assert all(float(test['holm'+b])>0.05 for b in ('3','6','12'))
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()

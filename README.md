@@ -1,6 +1,12 @@
 # Riemannian equity dynamics
 
-**[Read the final research report](https://az9713.github.io/riemannian-equity-dynamics/final-report.html)** · All 27 studies, including negative results, benchmark sensitivity, uncertainty and limitations.
+**[Read the final research report](https://az9713.github.io/riemannian-equity-dynamics/final-report.html)** · The original 27 studies and the closing curvature experiment, including negative results, benchmark sensitivity, uncertainty and limitations.
+
+### [Closing experiment · Does curvature itself help?](https://az9713.github.io/riemannian-equity-dynamics/final-report.html#curvature)
+
+Adding the leading curvature term to a full log-Euclidean volatility forecast after trailing median calibration saved 0.00176 annualized percentage points (0.034%). It won 60 of 120 months. The two-sided block-bootstrap p-value was 0.658. None of seven contrasts survived Holm correction. This closes the project without establishing an investment advantage.
+
+[Design](docs/curvature-protocol.md) · [Code](scripts/07-generalization/curvature.py) · [Monthly losses](data/07-generalization/curvature-monthly.csv) · [Tests](data/07-generalization/curvature-tests.csv)
 
 The research map covers 27 studies of equity returns, risk, portfolio allocation and volatility regimes. The final ten experiments use monthly forecasts from January 2017 through December 2026.
 

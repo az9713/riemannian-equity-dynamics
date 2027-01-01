@@ -139,3 +139,7 @@
 !/data/07-generalization/volatility-baskets.csv
 
 !/scripts/07-generalization/volatility.py
+
+!/data/07-generalization/curvature-monthly.csv
+!/data/07-generalization/curvature-tests.csv
+!/scripts/07-generalization/curvature.py
