@@ -46,3 +46,7 @@
 !/calibration.py
 !/calibration-tests.csv
 !/market-annual.csv
+!/earnings.py
+!/earnings_inputs.py
+!/earnings-inputs.csv
+!/earnings-tests.csv
