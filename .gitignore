@@ -62,3 +62,7 @@
 !/shrinkage-tests.csv
 !/bayes.py
 !/bayes-tests.csv
+!/quarter.py
+!/earlier-revisions.csv
+!/earlier-inputs.csv
+!/quarter-tests.csv
