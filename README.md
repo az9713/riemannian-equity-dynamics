@@ -2,7 +2,7 @@
 
 Does similarity in joint stock and market risk predict one-year equity returns? This study compares seven US equities over 2022–2026 and separates historical forecasts from conditional valuations for December 2027.
 
-**[Read the results](https://az9713.github.io/riemannian-equity-dynamics/index.html)** · **[Mathematical derivations](https://az9713.github.io/riemannian-equity-dynamics/methods.html)**
+**[Read the results](https://az9713.github.io/riemannian-equity-dynamics/index.html)** · **[Interactive research map](https://az9713.github.io/riemannian-equity-dynamics/research-map.html)** · **[Mathematical derivations](https://az9713.github.io/riemannian-equity-dynamics/methods.html)**
 
 Across 35 stock-years, covariance matching raised mean absolute log price error by **11.62%** versus an unchanged price (0.47630 vs 0.42673). Only Microsoft and Tesla beat that baseline individually. Geodesic blending reduced mean covariance distance by **1.76%** versus arithmetic blending (1.02597 vs 1.04436). Five shared years provide limited evidence.
 
