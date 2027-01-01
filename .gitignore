@@ -79,3 +79,8 @@
 !/risk-decade-inputs.csv
 !/risk-decade-tests.csv
 !/risk-decade-results.csv
+!/allocation.py
+!/allocation-inputs.csv
+!/allocation-ledger.csv
+!/allocation-summary.csv
+!/allocation-tests.csv
