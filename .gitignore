@@ -88,3 +88,8 @@
 !/targeting-ledger.csv
 !/targeting-summary.csv
 !/targeting-tests.csv
+!/transitions.py
+!/transition-inputs.csv
+!/transition-features.csv
+!/transition-forecasts.csv
+!/transition-tests.csv
