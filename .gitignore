@@ -66,3 +66,7 @@
 !/earlier-revisions.csv
 !/earlier-inputs.csv
 !/quarter-tests.csv
+!/decade.py
+!/decade-inputs.csv
+!/decade-tests.csv
+!/decade-inference.csv
