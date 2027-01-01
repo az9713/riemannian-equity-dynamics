@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page moved or missing · Riemannian equity dynamics</title>
+<style>body{background:#091321;color:#eef4ff;font:18px/1.6 system-ui;margin:10vh auto;padding:1rem;max-width:38rem}a{color:#6ee7d5}</style>
+<h1>Page moved or missing</h1>
+<p>Find company reports and research materials in the <a href="/riemannian-equity-dynamics/">research index</a>.</p>
+<script>
+// Preserve old GitHub Pages bookmarks and section links after the directory move.
+const base = '/riemannian-equity-dynamics/';
+const name = location.pathname.slice(base.length);
+if (location.pathname.startsWith(base) && /^[\w-]+\.(html|csv|py|md)$/.test(name)) {
+  const folder = {html:'companies', csv:'data', py:'scripts', md:'docs'}[name.split('.')[1]];
+  if (folder !== 'companies' || /^(AAPL|AMZN|GOOGL|META|MSFT|NVDA|TSLA)(-research|-valuation)?\.html$/.test(name))
+    location.replace(base + folder + '/' + name + location.search + location.hash);
+}
+</script>
+</html>

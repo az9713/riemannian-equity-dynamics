@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Microsoft · Valuation · Magnificent Seven</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10161e;--panel:#151f2a;--fg:#e2e9f0;--muted:#adbecd;--accent:#76dec9;--alt:#ffc074;--rule:#344353;--nav:265px}
+html{scroll-padding-top:18px;background:var(--bg);color:var(--fg)}
+body{margin:0;font:18px/1.62 Cambria,Georgia,serif}
+aside,header,.head,h2,h3,table,.tag,figcaption{font-family:"Segoe UI",Arial,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;overflow:auto;width:var(--nav);padding:29px 14px;background:var(--panel);border-right:1px solid var(--rule);font-size:14px}
+aside a{display:block;padding:5px 10px;color:var(--fg);text-decoration:none}
+aside a span{display:inline-block;width:28px;color:var(--accent);font:12px Consolas,monospace}
+aside p{color:var(--muted);margin:0 10px 18px;font-size:13px}
+aside p:last-child{border-top:1px solid var(--rule);margin:15px 0 0;padding-top:10px}
+aside .brand{font:600 23px Cambria,serif;padding-bottom:1px}
+aside a:hover,aside a:focus{background:var(--rule)}
+main{margin-left:var(--nav);padding:0 5% 7em}
+article,header{max-width:820px;margin:0 auto;padding:2.3em 0;border-bottom:1px solid var(--rule)}
+header{font-size:15px;color:var(--muted);padding-top:3em}
+header p{font:1.46em/1.45 Cambria,serif;max-width:35em;margin:0 0 1em}
+.head{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:flex;gap:.4em;justify-content:space-between;flex-wrap:wrap}
+.head span+span{color:var(--muted)}
+h1{font:normal clamp(2.4em,5vw,4.8em)/1.08 Cambria,serif;letter-spacing:-.025em;color:var(--fg);margin:.23em 0}
+h2{margin:.45em 0 .72em;line-height:1.18;font-size:1.75em;letter-spacing:-.025em}
+h3{font-size:1.06em;color:var(--accent);line-height:1.32;margin:1.4em 0 .34em}
+p{margin:.65em 0}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--alt)}
+blockquote{margin:1em 0;padding:.1em 1em;background:var(--panel);border-left:3px solid var(--alt)}
+blockquote strong{color:var(--alt)}
+.equation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel);padding:10px 14px;margin:.5em 0;border-radius:4px}
+.mathsc,.tablewrap{overflow-x:auto}
+.mathsc{padding:.35em 0}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.09em;min-width:max-content;margin:auto}
+.tag{font-size:.78em;text-decoration:none;color:var(--muted);white-space:nowrap}
+.equation:target{outline:1px solid var(--accent)}
+.tablewrap{margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:.8em;font-variant-numeric:tabular-nums;line-height:1.36}
+th,td{border-bottom:1px solid var(--rule);padding:.6em .55em;white-space:nowrap;text-align:right}
+th{font-weight:600;background:var(--panel);color:var(--accent)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+figure{margin:.85em 0}
+svg{display:block;width:100%}
+figcaption{font-size:.78em;line-height:1.4;color:var(--muted)}
+li{padding-left:.15em;margin:.4em 0}
+@media screen and (max-width:980px){aside{display:none}main{margin:0}body{font-size:17px}.head span+span{display:none}h2{font-size:1.5em}}
+@page{size:A4;margin:16mm}
+@media print{
+:root{color-scheme:light;--bg:white;--fg:#142131;--muted:#435469;--panel:#f3f6f8;--rule:#cad6df;--accent:#006d67;--alt:#9c4800}
+body{font-size:10.8pt;line-height:1.4}
+aside,header{display:none}main,article{margin:0;padding:0;border:0;max-width:none}
+article+article{break-before:page}
+.head{font-size:.76em;border-bottom:1px solid var(--rule);padding-bottom:.7em}
+h2{font-size:1.75em;margin:.52em 0 .66em}
+h3{margin:1em 0 .38em}p{margin:.57em 0}
+blockquote{margin:.8em 0}
+a{text-decoration:none}
+.equation{padding:.32em .65em;margin:.3em 0}
+.mathsc,.tablewrap{overflow:visible}
+.mathsc{padding:.22em 0}
+.tablewrap{margin:.8em 0}
+table{font-size:.84em}th,td{padding:.37em .5em}
+article>:last-child{margin-bottom:0}
+}
+
+main{margin:auto;max-width:1080px;padding:0 5% 4em}
+article,header{max-width:100%;padding:1.8em 0}header{padding-top:2.4em}
+header h1{font-size:clamp(2.5em,5.2vw,4.2em)}header p{max-width:38em}
+h2{font-size:1.54em}nav{display:flex;gap:.65em 1.1em;flex-wrap:wrap;font:600 14px "Segoe UI",sans-serif}nav a{text-decoration:none}
+td{font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:none}
+.total td{font-weight:700;background:var(--panel)}
+.pos{color:var(--accent)}.neg{color:var(--alt)}figure{background:var(--panel);padding:1em}
+small,figcaption,footer{font:14px/1.5 "Segoe UI",sans-serif;color:var(--muted)}
+footer{padding:1.2em 0}svg{max-width:810px;margin:auto}
+.note{overflow-wrap:anywhere}.note td,.note th{white-space:normal;min-width:90px}.note h2{margin-top:1.65em}
+@media print{header{display:block}article+article{break-before:auto}nav,footer{display:none}table{font-size:.73em}figure,.tablewrap{break-inside:avoid}h2,h3{break-after:avoid}}
+
+header .tickers{font:600 12px/1.4 "Segoe UI",sans-serif;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin:0 0 .6em}
+header nav{font-size:13px;line-height:1.35;gap:.65em 1.3em}
+header nav a{white-space:nowrap}
+.terms{margin:1em 0;padding:.72em 1em;border-left:2px solid var(--accent);background:var(--panel);color:var(--muted);font:15px/1.5 "Segoe UI",sans-serif;letter-spacing:0}
+.terms div+div{margin-top:.34em}.terms b{color:var(--fg);margin-right:.35em}
+header .terms{font-size:14px;margin:1.1em 0}
+@media(max-width:550px){header nav{display:grid;grid-template-columns:1fr 1fr;gap:.75em .45em}header nav a{white-space:normal}header .terms,.terms{font-size:14px}}
+@media print{.terms{break-inside:avoid;font-size:9pt}header .tickers{display:none}}
+</style></head><body><main><header><div class="tickers">Companies and stock tickers</div><nav><a href="../index.html">Overview</a><a href="AAPL.html">Apple (AAPL)</a><a href="AMZN.html">Amazon (AMZN)</a><a href="GOOGL.html">Alphabet voting shares (GOOGL)</a><a href="META.html">Meta Platforms (META)</a><a href="MSFT.html">Microsoft (MSFT)</a><a href="NVDA.html">NVIDIA (NVDA)</a><a href="TSLA.html">Tesla (TSLA)</a><a href="../methods.html">Mathematics</a></nav><br/><div class="head">MSFT / valuation   /   31 December 2026 snapshot</div><h1>Microsoft · Valuation</h1>
+<div class="terms"><div><b>Units</b> Amounts are in United States dollars ($ or USD). B after a number or currency sign means billion. Percent (%) means per hundred.</div><div><b>Dates</b> Fiscal year (FY) follows the company’s reporting calendar. Two digits give the year ending, such as 26 for 2026. Q1 through Q4 are the first through fourth quarters of the stated year.</div><div><b>Reading the figures</b> × means multiplication or “times” after a multiple. In formulas, / means division. + and − indicate addition and subtraction or the sign of a change. = means equal. Superscripts give powers.</div></div><p><a href="MSFT.html">Return to MSFT results</a> · <a href="MSFT-research.html">Business analysis</a></p></header><article class="note"><h2>What does Azure growth leave for shareholders?</h2><p><strong>The December 31, 2027 base case is $511.32 per share</strong>, up 11.8% from the December 31, 2026 regular close of $457.31. Four assumed $0.98 dividends bring the pretax return to 12.7%, without reinvestment. At 22× modeled earnings, a decline of just 1.1 percentage points in operating margin from the model’s base would consume the excess over a 10% return hurdle. <a href="https://stockanalysis.com/stocks/msft/history/">Stock Analysis close</a> · <a href="https://finance.yahoo.com/quote/MSFT/history/">Yahoo Finance close</a> · <a href="https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/">March 2027 dividend declaration</a></p>
+<h2>Step 1 · Establish a comparable earnings base</h2>
+
+<div class="terms"><div><b data-term="OpenAI">OpenAI</b> The artificial intelligence company that develops language models and software.</div><div><b data-term="EPS">EPS</b> Earnings per share, the profit attributable to each common share on the stated accounting basis.</div></div><p>Microsoft ends its fiscal year in June. At both December dates the model values the fiscal year in progress. The model keeps depreciation and share compensation in operating costs and assumes no investment gains or losses from OpenAI. Microsoft reported September-quarter diluted EPS growth of 32% to $4.92. Excluding OpenAI investment effects, EPS rose 18% to $4.89 from $4.13. Demand for Azure still enters sales. <a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast">Microsoft Q1 FY27 reconciliation</a></p>
+
+<div class="terms"><div><b data-term="P/E">P/E</b> Price-to-earnings ratio, the share price divided by annual earnings per share.</div></div><ol>
+<li><strong>Reconstruct FY26's second half.</strong> Revenue in billions equals $331.839 − $77.673 − $81.273 = $172.893. This retains historical seasonality. <a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast">FY26 annual results</a> · <a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast">September comparison</a> · <a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q2/press-release-webcast">December quarter</a></li>
+<li><strong>Estimate FY27 sales.</strong> Start with $92.279B reported in Q1. Q2 guidance midpoints for Agents and Infra and Devices and Consumer sum to $80.4B + $16.15B = $96.55B. The model assumes 20% second-half growth given Q1 growth of 19% and Q2 midpoint growth of 18.8%, with delayed compute capacity expected to arrive. This yields $92.279B + $96.55B + 1.20 × $172.893B = <strong>$396.3006B</strong>. Q2 had just ended at the cutoff. Actual figures were unavailable. <a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast">Q1 results</a> · <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">Management outlook</a></li>
+<li><strong>Estimate normalized FY27 EPS.</strong> Use 47% operating margin near FY26's 46.8% and the implied Q2 midpoint of ($96.55B − $32.8B cost of revenue − $18.55B operating expense) / $96.55B = 46.8%. Annualize management's Q2 net other expense outlook of $0.3B and use the guided 20% tax rate. Allow 7.44B shares near Q1's 7.446B diluted count. EPS = ($396.3006B × 0.47 − $1.2B) × 0.80 / 7.44B = <strong>$19.8991</strong>. Entry P/E is $457.31 / $19.8991 = <strong>22.98×</strong>. These full-year figures are the model’s estimates. <a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast">FY26 income statement</a> · <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">Q2 cost and tax outlook</a> · <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm">Share count</a></li>
+</ol>
+<h2>Step 2 · Project FY28 earnings and valuation</h2>
+<p>The following are conditional forecasts. Use <strong>EPS = (sales × operating margin − net other expense) × 0.80 / diluted shares</strong>, then multiply by the stated P/E. Income statement amounts and shares are in billions. Displayed outputs use unrounded inputs.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>FY28 input or year-end 2027 output</th>
+<th style="text-align: right;">Bear</th>
+<th style="text-align: right;">Base</th>
+<th style="text-align: right;">Bull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td style="text-align: right;">$422</td>
+<td style="text-align: right;">$470</td>
+<td style="text-align: right;">$505</td>
+</tr>
+<tr>
+<td>Growth from FY27 estimate</td>
+<td style="text-align: right;">6.5%</td>
+<td style="text-align: right;">18.6%</td>
+<td style="text-align: right;">27.4%</td>
+</tr>
+<tr>
+<td>Operating margin</td>
+<td style="text-align: right;">42.5%</td>
+<td style="text-align: right;">46.5%</td>
+<td style="text-align: right;">49.0%</td>
+</tr>
+<tr>
+<td>Operating income</td>
+<td style="text-align: right;">$179.35</td>
+<td style="text-align: right;">$218.55</td>
+<td style="text-align: right;">$247.45</td>
+</tr>
+<tr>
+<td>Net other expense</td>
+<td style="text-align: right;">$4.0</td>
+<td style="text-align: right;">$2.4</td>
+<td style="text-align: right;">$1.6</td>
+</tr>
+<tr>
+<td>Diluted shares</td>
+<td style="text-align: right;">7.48</td>
+<td style="text-align: right;">7.44</td>
+<td style="text-align: right;">7.40</td>
+</tr>
+<tr>
+<td>Normalized EPS</td>
+<td style="text-align: right;">$18.7540</td>
+<td style="text-align: right;">$23.2419</td>
+<td style="text-align: right;">$26.5784</td>
+</tr>
+<tr>
+<td>P/E</td>
+<td style="text-align: right;">17.5×</td>
+<td style="text-align: right;">22×</td>
+<td style="text-align: right;">27×</td>
+</tr>
+<tr>
+<td><strong>Price</strong></td>
+<td style="text-align: right;"><strong>$328.20</strong></td>
+<td style="text-align: right;"><strong>$511.32</strong></td>
+<td style="text-align: right;"><strong>$717.62</strong></td>
+</tr>
+<tr>
+<td>Price change</td>
+<td style="text-align: right;">−28.2%</td>
+<td style="text-align: right;">+11.8%</td>
+<td style="text-align: right;">+56.9%</td>
+</tr>
+<tr>
+<td>With $3.92 assumed cash</td>
+<td style="text-align: right;">−27.4%</td>
+<td style="text-align: right;">+12.7%</td>
+<td style="text-align: right;">+57.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bear.</strong> New capacity arrives before billable workload growth and contracts renew at lower unit prices. Depreciation pushes consolidated margin 4.5 points below the model’s FY27 estimate. Share issuance outpaces buybacks. A 24% multiple discount to entry reflects further financing needs. <strong>Base.</strong> Growth broadly tracks the FY27 estimate. Capacity constraints ease and greater Azure mix costs 0.5 margin point. A roughly 4% P/E discount recognizes weaker cash conversion. <strong>Bull.</strong> Strong Azure utilization and growing software revenue per user let sales growth exceed the latest 25% Agents and Infra growth rate across the company. The model requires a margin close to September's 49.8% for an entire year, a modest net share reduction and a 17% multiple premium. This is demanding because Devices and Consumer revenue recently fell 3%. <a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast">Segment results</a> · <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">Deployment and pricing outlook</a></p>
+
+<div class="terms"><div><b data-term="8-K">8-K</b> Current report used to disclose material events or furnish information such as earnings releases.</div></div><p>The other-expense range reflects financing. Microsoft issued $25B of notes in November. Multiplying principal by coupon on the $23B fixed-rate portion gives $1.28425B annual interest before the two floating tranches. The base adds $1.2B net expense versus FY27, allowing interest income to offset some borrowing and lease costs. Differences in cash balances, funding terms and lease starts can change that estimate materially. <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm">November 8-K and terms</a> · <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm">Lease disclosures, Note 12</a></p>
+<h2>Step 3 · What each P/E assumes about the next decade</h2>
+
+<div class="terms"><div><b>Discounted earnings</b> The annual earnings growth rate is g. The discounted growth factor z is the sum of one and g, divided by 1.09. The payment year t runs from 1 to 10. Σ adds the ten terms, each equal to z raised to the power t.</div></div><p>Treat FY28 EPS as a normalized annual run rate at the valuation date and ask what future cash generation supports the selected multiples. For this cross-check assume cash available to common shareholders equals 75% of earnings each year. Discount at 9% and grow terminal cash flow by 3% indefinitely. Let g denote the annual EPS growth rate over ten years. Define the growth factor discounted by the annual required return as z = (1 + g) / 1.09. With the first payment a year later, the implied multiple is <strong>0.75 × [Σ zᵗ for t = 1 through 10, plus z¹⁰ × 1.03 / (0.09 − 0.03)]</strong>. Growth of 7%, 10% and 12.7% produces 17.48×, 22.00× and 27.03× respectively. Those rates allow material deceleration from current cloud growth as the company scales. This stylized calculation ignores the half-year offset between the valuation date and fiscal year-end.</p>
+<p>The 75% conversion assumption requires recovery toward the prior September quarter's 83% from the latest 51% on the cash measure below. Actual distributable cash also depends on financing, lease principal and dilution. At only 55% sustained conversion the 22× multiple requires 14.1% annual EPS growth for ten years. At 75% conversion and a 10% discount rate, the same multiple requires 12.3%. This makes the central multiple a material bet on the durability of growth and eventual cash recovery. <a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast">Cash flows and adjusted earnings</a></p>
+<h2>Step 4 · Compare with the market and try to break the estimate</h2>
+
+<div class="terms"><div><b data-term="S&amp;P">S&amp;P</b> Standard &amp; Poor’s, the name behind the financial data provider S&amp;P Global.</div></div><p>S&amp;P Global's 58-analyst panel displayed a $635.32 mean and $630 median one-year target, spanning $440–870. Its December 21 snapshot showed $396.07B and $478.36B of FY27 and FY28 revenue and $20.08 and $24.27 of adjusted EPS. Forecast definitions can differ from the model’s normalized measure. At the model’s base EPS, $635.32 requires <strong>27.34×</strong>. At the model’s 22×, it requires <strong>$28.88</strong> EPS. Even at the panel's $24.27, the target implies 26.18×. Most of the $124 gap reflects the valuation multiple. One-year analyst forecasts carry different start dates. <a href="https://stockanalysis.com/stocks/msft/forecast/">Analyst targets and financial forecasts</a></p>
+
+<div class="terms"><div><b data-term="capex">capex</b> Capital expenditures, spending on long-lived assets such as buildings and equipment.</div></div><ul>
+<li><strong>Price versus earnings.</strong> Base EPS rises 16.8% as the multiple falls 4.27%. Their product gives 11.81% price appreciation. At 20×, the same earnings yield only $464.84 per share.</li>
+<li><strong>Required return.</strong> For 10% total return, the required price is $457.31 × 1.10 − $3.92 = $499.12. Divide by $23.2419 to obtain 21.48×. At 22×, reverse the earnings equation to obtain 45.40% operating margin. A one-point margin move shifts price by $470B × 0.01 × 0.8 × 22 / 7.44B = $11.12.</li>
+<li><strong>Cash test.</strong> Q1 operating cash less cash purchases of property and equipment was $58.000B − $39.367B = $18.633B, down 27.4% from $25.663B. Relative to adjusted net income, conversion declined from 83.2% to 51.2%. Management's $45.2B capex measure includes finance leases under a different timing convention. Subtracting that amount again would double count investment. <a href="https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast">Q1 statements</a> · <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">Capex accounting</a></li>
+</ul>
+<p><strong>Reassessment rule.</strong> Look for Azure constant-currency growth against the guided 49–50% and Microsoft Cloud gross margin against roughly 65% at the December-quarter release. If both undershoot, distinguish delivery delays from pricing weakness using capacity commencement and gross profit. Reconsider 22× if FY27 free cash flow turns negative or if expanding lease expense undermines the 45.4% operating margin hurdle. Only the March 11 installment of the model’s four assumed 2027 dividends was declared by the cutoff. <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">Q2 guidance and FY27 cash outlook</a> · <a href="https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/">Dividend</a></p></article>
+<footer>Archived quantitative research · Split-adjusted prices in United States dollars · No portfolio positions or recommendations.<br/><a href="../index.html">Overview</a> · <a href="../methods.html">Derivations</a> · <a href="../docs/DATA.md">Data dictionary</a></footer></main></body></html>

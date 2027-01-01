@@ -4,7 +4,7 @@
 
 The research map covers 27 studies of equity returns, risk, portfolio allocation and volatility regimes. The final ten experiments use monthly forecasts from January 2017 through December 2026.
 
-**[Final ten experiments and mathematical derivations](https://az9713.github.io/riemannian-equity-dynamics/methods.html#final-batch)** · [Results](final-tests.csv) · [Reproduction guide](FINAL-DATA.md)
+**[Final ten experiments and mathematical derivations](https://az9713.github.io/riemannian-equity-dynamics/methods.html#final-batch)** · [Results](data/final-tests.csv) · [Reproduction guide](docs/FINAL-DATA.md)
 
 Two gains survived adjustment across ten tests. Affine averaging reduced average absolute volatility error by 5.77% across three external fund baskets. An intrinsic covariance filter beat its log-coordinate counterpart, although a 63-day rolling estimate beat both. Neither result establishes higher investment returns. The fund baskets were selected retrospectively.
 
@@ -20,16 +20,27 @@ Across 35 stock-years, covariance matching raised mean absolute log price error 
 
 | Company | Results and paths | Business analysis | Valuation |
 |---|---|---|---|
-| Apple | [AAPL](https://az9713.github.io/riemannian-equity-dynamics/AAPL.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/AAPL-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/AAPL-valuation.html) |
-| Amazon | [AMZN](https://az9713.github.io/riemannian-equity-dynamics/AMZN.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/AMZN-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/AMZN-valuation.html) |
-| Alphabet | [GOOGL](https://az9713.github.io/riemannian-equity-dynamics/GOOGL.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/GOOGL-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/GOOGL-valuation.html) |
-| Meta Platforms | [META](https://az9713.github.io/riemannian-equity-dynamics/META.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/META-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/META-valuation.html) |
-| Microsoft | [MSFT](https://az9713.github.io/riemannian-equity-dynamics/MSFT.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/MSFT-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/MSFT-valuation.html) |
-| NVIDIA | [NVDA](https://az9713.github.io/riemannian-equity-dynamics/NVDA.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/NVDA-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/NVDA-valuation.html) |
-| Tesla | [TSLA](https://az9713.github.io/riemannian-equity-dynamics/TSLA.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/TSLA-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/TSLA-valuation.html) |
+| Apple | [AAPL](https://az9713.github.io/riemannian-equity-dynamics/companies/AAPL.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/companies/AAPL-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/companies/AAPL-valuation.html) |
+| Amazon | [AMZN](https://az9713.github.io/riemannian-equity-dynamics/companies/AMZN.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/companies/AMZN-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/companies/AMZN-valuation.html) |
+| Alphabet | [GOOGL](https://az9713.github.io/riemannian-equity-dynamics/companies/GOOGL.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/companies/GOOGL-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/companies/GOOGL-valuation.html) |
+| Meta Platforms | [META](https://az9713.github.io/riemannian-equity-dynamics/companies/META.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/companies/META-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/companies/META-valuation.html) |
+| Microsoft | [MSFT](https://az9713.github.io/riemannian-equity-dynamics/companies/MSFT.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/companies/MSFT-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/companies/MSFT-valuation.html) |
+| NVIDIA | [NVDA](https://az9713.github.io/riemannian-equity-dynamics/companies/NVDA.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/companies/NVDA-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/companies/NVDA-valuation.html) |
+| Tesla | [TSLA](https://az9713.github.io/riemannian-equity-dynamics/companies/TSLA.html) | [Research](https://az9713.github.io/riemannian-equity-dynamics/companies/TSLA-research.html) | [Assumptions](https://az9713.github.io/riemannian-equity-dynamics/companies/TSLA-valuation.html) |
+
+## Repository guide
+
+The four overview pages stay at the top level. Run the commands below from the repository root and keep the directory layout intact.
+
+| Directory | Contents |
+| --- | --- |
+| [companies/](companies/) | Results, business research and valuation for each of the seven companies |
+| [data/](data/) | Published inputs, forecasts, monthly ledgers and statistical tests, grouped by filename prefix |
+| [scripts/](scripts/) | Python analyses, optional input builders and independent numerical checks |
+| [docs/](docs/) | [Original data dictionary](docs/DATA.md), [final protocol](docs/final-protocol.md) and [replay guide](docs/FINAL-DATA.md) |
 
 ## Data and checks
 
-[Scoreboard](results.csv) · [Data dictionary](DATA.md) · [Sources](sources.csv) · [Verification script](verify.py)
+[Scoreboard](data/results.csv) · [Data dictionary](docs/DATA.md) · [Sources](data/sources.csv) · [Verification script](verify.py)
 
 Run `python verify.py` from this directory with Python 3.10 or later. The checks use the standard library. The 2027 scenarios reflect assumptions as of 31 December 2026. Historical matching results do not validate those scenarios. All results are research estimates, with no investment recommendation implied.

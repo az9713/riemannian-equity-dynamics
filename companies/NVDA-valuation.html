@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>NVIDIA · Valuation · Magnificent Seven</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10161e;--panel:#151f2a;--fg:#e2e9f0;--muted:#adbecd;--accent:#76dec9;--alt:#ffc074;--rule:#344353;--nav:265px}
+html{scroll-padding-top:18px;background:var(--bg);color:var(--fg)}
+body{margin:0;font:18px/1.62 Cambria,Georgia,serif}
+aside,header,.head,h2,h3,table,.tag,figcaption{font-family:"Segoe UI",Arial,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;overflow:auto;width:var(--nav);padding:29px 14px;background:var(--panel);border-right:1px solid var(--rule);font-size:14px}
+aside a{display:block;padding:5px 10px;color:var(--fg);text-decoration:none}
+aside a span{display:inline-block;width:28px;color:var(--accent);font:12px Consolas,monospace}
+aside p{color:var(--muted);margin:0 10px 18px;font-size:13px}
+aside p:last-child{border-top:1px solid var(--rule);margin:15px 0 0;padding-top:10px}
+aside .brand{font:600 23px Cambria,serif;padding-bottom:1px}
+aside a:hover,aside a:focus{background:var(--rule)}
+main{margin-left:var(--nav);padding:0 5% 7em}
+article,header{max-width:820px;margin:0 auto;padding:2.3em 0;border-bottom:1px solid var(--rule)}
+header{font-size:15px;color:var(--muted);padding-top:3em}
+header p{font:1.46em/1.45 Cambria,serif;max-width:35em;margin:0 0 1em}
+.head{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:flex;gap:.4em;justify-content:space-between;flex-wrap:wrap}
+.head span+span{color:var(--muted)}
+h1{font:normal clamp(2.4em,5vw,4.8em)/1.08 Cambria,serif;letter-spacing:-.025em;color:var(--fg);margin:.23em 0}
+h2{margin:.45em 0 .72em;line-height:1.18;font-size:1.75em;letter-spacing:-.025em}
+h3{font-size:1.06em;color:var(--accent);line-height:1.32;margin:1.4em 0 .34em}
+p{margin:.65em 0}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--alt)}
+blockquote{margin:1em 0;padding:.1em 1em;background:var(--panel);border-left:3px solid var(--alt)}
+blockquote strong{color:var(--alt)}
+.equation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel);padding:10px 14px;margin:.5em 0;border-radius:4px}
+.mathsc,.tablewrap{overflow-x:auto}
+.mathsc{padding:.35em 0}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.09em;min-width:max-content;margin:auto}
+.tag{font-size:.78em;text-decoration:none;color:var(--muted);white-space:nowrap}
+.equation:target{outline:1px solid var(--accent)}
+.tablewrap{margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:.8em;font-variant-numeric:tabular-nums;line-height:1.36}
+th,td{border-bottom:1px solid var(--rule);padding:.6em .55em;white-space:nowrap;text-align:right}
+th{font-weight:600;background:var(--panel);color:var(--accent)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+figure{margin:.85em 0}
+svg{display:block;width:100%}
+figcaption{font-size:.78em;line-height:1.4;color:var(--muted)}
+li{padding-left:.15em;margin:.4em 0}
+@media screen and (max-width:980px){aside{display:none}main{margin:0}body{font-size:17px}.head span+span{display:none}h2{font-size:1.5em}}
+@page{size:A4;margin:16mm}
+@media print{
+:root{color-scheme:light;--bg:white;--fg:#142131;--muted:#435469;--panel:#f3f6f8;--rule:#cad6df;--accent:#006d67;--alt:#9c4800}
+body{font-size:10.8pt;line-height:1.4}
+aside,header{display:none}main,article{margin:0;padding:0;border:0;max-width:none}
+article+article{break-before:page}
+.head{font-size:.76em;border-bottom:1px solid var(--rule);padding-bottom:.7em}
+h2{font-size:1.75em;margin:.52em 0 .66em}
+h3{margin:1em 0 .38em}p{margin:.57em 0}
+blockquote{margin:.8em 0}
+a{text-decoration:none}
+.equation{padding:.32em .65em;margin:.3em 0}
+.mathsc,.tablewrap{overflow:visible}
+.mathsc{padding:.22em 0}
+.tablewrap{margin:.8em 0}
+table{font-size:.84em}th,td{padding:.37em .5em}
+article>:last-child{margin-bottom:0}
+}
+
+main{margin:auto;max-width:1080px;padding:0 5% 4em}
+article,header{max-width:100%;padding:1.8em 0}header{padding-top:2.4em}
+header h1{font-size:clamp(2.5em,5.2vw,4.2em)}header p{max-width:38em}
+h2{font-size:1.54em}nav{display:flex;gap:.65em 1.1em;flex-wrap:wrap;font:600 14px "Segoe UI",sans-serif}nav a{text-decoration:none}
+td{font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:none}
+.total td{font-weight:700;background:var(--panel)}
+.pos{color:var(--accent)}.neg{color:var(--alt)}figure{background:var(--panel);padding:1em}
+small,figcaption,footer{font:14px/1.5 "Segoe UI",sans-serif;color:var(--muted)}
+footer{padding:1.2em 0}svg{max-width:810px;margin:auto}
+.note{overflow-wrap:anywhere}.note td,.note th{white-space:normal;min-width:90px}.note h2{margin-top:1.65em}
+@media print{header{display:block}article+article{break-before:auto}nav,footer{display:none}table{font-size:.73em}figure,.tablewrap{break-inside:avoid}h2,h3{break-after:avoid}}
+
+header .tickers{font:600 12px/1.4 "Segoe UI",sans-serif;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin:0 0 .6em}
+header nav{font-size:13px;line-height:1.35;gap:.65em 1.3em}
+header nav a{white-space:nowrap}
+.terms{margin:1em 0;padding:.72em 1em;border-left:2px solid var(--accent);background:var(--panel);color:var(--muted);font:15px/1.5 "Segoe UI",sans-serif;letter-spacing:0}
+.terms div+div{margin-top:.34em}.terms b{color:var(--fg);margin-right:.35em}
+header .terms{font-size:14px;margin:1.1em 0}
+@media(max-width:550px){header nav{display:grid;grid-template-columns:1fr 1fr;gap:.75em .45em}header nav a{white-space:normal}header .terms,.terms{font-size:14px}}
+@media print{.terms{break-inside:avoid;font-size:9pt}header .tickers{display:none}}
+</style></head><body><main><header><div class="tickers">Companies and stock tickers</div><nav><a href="../index.html">Overview</a><a href="AAPL.html">Apple (AAPL)</a><a href="AMZN.html">Amazon (AMZN)</a><a href="GOOGL.html">Alphabet voting shares (GOOGL)</a><a href="META.html">Meta Platforms (META)</a><a href="MSFT.html">Microsoft (MSFT)</a><a href="NVDA.html">NVIDIA (NVDA)</a><a href="TSLA.html">Tesla (TSLA)</a><a href="../methods.html">Mathematics</a></nav><br/><div class="head">NVDA / valuation   /   31 December 2026 snapshot</div><h1>NVIDIA · Valuation</h1>
+<div class="terms"><div><b>Units</b> Amounts are in United States dollars ($ or USD). B after a number or currency sign means billion. M after a number or currency sign means million. Percent (%) means per hundred.</div><div><b>Dates</b> Fiscal year (FY) follows the company’s reporting calendar. Two digits give the year ending, such as 26 for 2026. Q1 through Q4 are the first through fourth quarters of the stated year.</div><div><b>Reading the figures</b> × means multiplication or “times” after a multiple. In formulas, / means division. + and − indicate addition and subtraction or the sign of a change. = means equal. ± gives the range on either side.</div></div><p><a href="NVDA.html">Return to NVDA results</a> · <a href="NVDA-research.html">Business analysis</a></p></header><article class="note"><h2>What must a 14× multiple buy?</h2><p><strong>The December 31, 2027 base estimate is $154.44.</strong> The starting price of $134.85 implies only 14.24× estimated earnings on a standardized operating basis. A 10% cash-inclusive gain would require about $499.3B of fiscal 2028 sales at 14× under the central cost assumptions. The outcome turns on margins and how much of the surge in orders becomes cash. <a href="https://stockanalysis.com/stocks/nvda/history/">December 31, 2026 close</a> · <a href="https://finance.yahoo.com/quote/NVDA/history/">Yahoo Finance cross-check</a> · <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">NVIDIA operating guidance</a></p>
+<h2>Estimate the earnings available at entry</h2>
+
+<div class="terms"><div><b data-term="GAAP">GAAP</b> Generally accepted accounting principles, the reporting rules used in the United States.</div><div><b data-term="EPS">EPS</b> Earnings per share, the profit attributable to each common share on the stated accounting basis.</div><div><b data-term="10-Q">10-Q</b> Quarterly filing with interim financial statements and management commentary.</div><div><b data-term="CFO">CFO</b> Chief financial officer, the executive responsible for finance.</div></div><p>NVIDIA's third fiscal quarter ended October 25, 2026. Sales were $115.844B, up 103% year over year. Data Center supplied about $107.6B, or 93% of sales. GAAP operating profit was $77.520B, gross margin was 74.8% and diluted EPS was $2.70. Across nine months, $25.636B of net other income lifted reported profit. Valuing those investment and financing results as permanent operating earnings would risk overstating recurring profitability. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">Form 10-Q, statements of income</a> · <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">CFO commentary</a></p>
+<ol>
+<li><strong>Complete FY27, ending January 2027.</strong> Nine months yielded $293.681B of sales and $194.791B of operating profit. Fourth-quarter guidance assumes $130B of sales ±3%, 71–72% gross margin and about $11B of GAAP operating expense, with no assumed China Data Center compute sales. At midpoint that gives $423.681B of full-year sales and $194.791B + $130B × 71.5% − $11B = $276.741B of operating profit. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">Third-quarter financial statements and guidance</a></li>
+<li><strong>Normalize both years identically.</strong> Retain stock compensation, set net nonoperating income to zero, and use the midpoint of 16–18% tax guidance. Assume 24.25B FY27 diluted shares between the nine-month 24.287B and quarterly 24.186B. Estimated operating EPS is $276.741B × 83% / 24.25B = <strong>$9.47196</strong>. This gives no extra value to the investment portfolio or net cash and no separate charge for contingent guarantees. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">Share counts</a> · <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">Tax assumptions</a></li>
+<li><strong>Correct for the extra week.</strong> FY27 contains 53 weeks and Q4 has 14. The Q4 midpoint implies $130B × 52 / 14 = $482.86B at a 52-week pace. Simply multiplying by four would give $520B and overstate that pace by $37.14B. The calculation assumes even weekly shipments. New platform ramps and customer acceptance dates can disrupt that assumption. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">Fiscal calendar, Note 1</a></li>
+</ol>
+<h2>Estimate the business one year later</h2>
+
+<div class="terms"><div><b data-term="P/E">P/E</b> Price-to-earnings ratio, the share price divided by annual earnings per share.</div></div><p>At the end of December 2027 the comparable current fiscal year is FY28, ending January 2028. Each column is a judgment. EPS = (sales × gross margin − operating expense) × 83% / diluted shares. Terminal price equals unrounded EPS × current-year P/E. Assume four cash payments of $0.25 following the <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">December dividend</a>. The $1.00 annual payment is uncertain. Returns exclude reinvestment, fees and taxes.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>FY28 assumption or result</th>
+<th style="text-align: right;">Bear</th>
+<th style="text-align: right;">Base</th>
+<th style="text-align: right;">Bull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales, $B</td>
+<td style="text-align: right;">380</td>
+<td style="text-align: right;">520</td>
+<td style="text-align: right;">640</td>
+</tr>
+<tr>
+<td>Growth from modeled FY27</td>
+<td style="text-align: right;">−10.3%</td>
+<td style="text-align: right;">+22.7%</td>
+<td style="text-align: right;">+51.1%</td>
+</tr>
+<tr>
+<td>Growth from Q4 pace</td>
+<td style="text-align: right;">−21.3%</td>
+<td style="text-align: right;">+7.7%</td>
+<td style="text-align: right;">+32.5%</td>
+</tr>
+<tr>
+<td>Gross margin</td>
+<td style="text-align: right;">61%</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">74%</td>
+</tr>
+<tr>
+<td>Operating expense, $B</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr>
+<td>Operating profit, $B</td>
+<td style="text-align: right;">188.8</td>
+<td style="text-align: right;">315.0</td>
+<td style="text-align: right;">417.6</td>
+</tr>
+<tr>
+<td>Diluted shares, billions</td>
+<td style="text-align: right;">24.2</td>
+<td style="text-align: right;">23.7</td>
+<td style="text-align: right;">23.4</td>
+</tr>
+<tr>
+<td>Standardized EPS</td>
+<td style="text-align: right;">$6.4754</td>
+<td style="text-align: right;">$11.0316</td>
+<td style="text-align: right;">$14.8123</td>
+</tr>
+<tr>
+<td>Assumed P/E</td>
+<td style="text-align: right;">11×</td>
+<td style="text-align: right;">14×</td>
+<td style="text-align: right;">19×</td>
+</tr>
+<tr>
+<td><strong>Price</strong></td>
+<td style="text-align: right;"><strong>$71.23</strong></td>
+<td style="text-align: right;"><strong>$154.44</strong></td>
+<td style="text-align: right;"><strong>$281.43</strong></td>
+</tr>
+<tr>
+<td>Price gain</td>
+<td style="text-align: right;">−47.2%</td>
+<td style="text-align: right;">+14.5%</td>
+<td style="text-align: right;">+108.7%</td>
+</tr>
+<tr>
+<td>Return with $1 cash</td>
+<td style="text-align: right;">−46.4%</td>
+<td style="text-align: right;">+15.3%</td>
+<td style="text-align: right;">+109.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bear.</strong> Delayed deployments leave expensive memory and systems in inventory. The margin falls toward the 56.9% seen in FY23. Operating expense stays above the $40.9B annualized Q4 pace despite retrenchment. Repurchases barely offset new issuance. At 11×, investors demand a 9.1% earnings yield given the risk that orders and cash collection deteriorate together. <a href="https://stockanalysis.com/stocks/nvda/forecast/">Historical gross margins</a> · <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">Supply commitments</a></p>
+<p><strong>Base.</strong> Continued Rubin deployment raises sales moderately beyond Q4's weekly pace. System mix and memory cost lower margin by another 1.5 points from guidance midpoint. Infrastructure and staff push operating costs about 20% above the annualized Q4 pace. A 14× multiple keeps the starting discount largely intact. That restraint reflects procurement exposure and the material weaknesses in financial controls reported at quarter-end. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">Operating costs and product mix</a> · <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">Form 10-Q, Item 4</a></p>
+<p><strong>Bull.</strong> High utilization and favorable product mix restore most of Q3's gross margin. The 19× multiple requires stronger confidence in repeat orders, demonstrable remediation of control problems and limited losses on financing commitments. It implies a 5.26% earnings yield, close to the 5.21% ten-year Treasury par yield at year-end. Equities have far greater risk, so this valuation needs credible growth beyond FY28. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">Q3 results</a> · <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?page=0&amp;type=daily_treasury_yield_curve">United States Treasury</a></p>
+<p><strong>Repurchase check.</strong> At $150 per share, an immediate net reduction of 550M shares from the FY27 estimate would cost $82.5B. If purchases occur evenly through the year from 24.25B shares, the same 550M average reduction requires roughly twice that amount before new grants. NVIDIA reported $227.3B of remaining authorization at Q3 end, some of which could be used in Q4. Authorization alone does not establish funding or timing. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">CFO commentary</a></p>
+<h2>Reverse the target and test cash conversion</h2>
+
+<div class="terms"><div><b data-term="S&amp;P">S&amp;P</b> Standard &amp; Poor’s, the name behind the financial data provider S&amp;P Global.</div></div><p>The <a href="https://stockanalysis.com/stocks/nvda/forecast/">S&amp;P Global panel displayed by Stock Analysis</a> covered 65 analysts, with a December 21 update. The mean one-year target was $231.90 and the median $230, with a $135–360 range. Its FY27 EPS estimate of $9.65 is adjusted and differs from this operating measure. At base EPS the mean target requires <strong>21.02×</strong>. At 14× it needs $745.7B of annual sales with other base inputs unchanged. These calculations isolate one variable at a time. A mix of stronger profits and a larger multiple could also reach that target.</p>
+<ul>
+<li><strong>Required return.</strong> The 10% hurdle is $134.85 × 1.10 − $1 = $147.335. At $11.03165 EPS the hurdle requires 13.36×. At 14× required sales are [($147.335 × 23.7 / 14 / 0.83) + 49] / 0.70 = $499.29B. Each gross margin point at $520B changes price by $2.55. A 10% sales miss cuts price by $17.85 at fixed costs and margin. <a href="https://stockanalysis.com/stocks/nvda/history/">Opening close</a></li>
+<li><strong>Working capital.</strong> Quarter-end receivables rose to $81B and collection time increased from 60 to 64 days. A further ten days at $520B annual sales would absorb about $14.25B of cash, or $0.60 per base share, without an immediate equivalent reduction in accounting EPS. That is a balance-sheet investment while the longer terms persist. Inventory reached $39.7B, up from $31.6B in one quarter. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">CFO commentary</a></li>
+<li><strong>Order quality.</strong> Supply and capacity commitments totaled $390B, including $203B assigned to FY28. Base cost of revenue is $156B. The $47B difference merits scrutiny of advance purchases, deliveries, inventory and subsequent usage. Procurement schedules and expense recognition differ. Treating the entire difference as a loss would be unjustified. A sustained margin below 70% alongside rising inventory and slower collections would weaken the base case. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27cfocommentary.htm">Commitments schedule</a></li>
+</ul></article>
+<footer>Archived quantitative research · Split-adjusted prices in United States dollars · No portfolio positions or recommendations.<br/><a href="../index.html">Overview</a> · <a href="../methods.html">Derivations</a> · <a href="../docs/DATA.md">Data dictionary</a></footer></main></body></html>

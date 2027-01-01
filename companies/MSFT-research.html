@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Microsoft · Business analysis · Magnificent Seven</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10161e;--panel:#151f2a;--fg:#e2e9f0;--muted:#adbecd;--accent:#76dec9;--alt:#ffc074;--rule:#344353;--nav:265px}
+html{scroll-padding-top:18px;background:var(--bg);color:var(--fg)}
+body{margin:0;font:18px/1.62 Cambria,Georgia,serif}
+aside,header,.head,h2,h3,table,.tag,figcaption{font-family:"Segoe UI",Arial,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;overflow:auto;width:var(--nav);padding:29px 14px;background:var(--panel);border-right:1px solid var(--rule);font-size:14px}
+aside a{display:block;padding:5px 10px;color:var(--fg);text-decoration:none}
+aside a span{display:inline-block;width:28px;color:var(--accent);font:12px Consolas,monospace}
+aside p{color:var(--muted);margin:0 10px 18px;font-size:13px}
+aside p:last-child{border-top:1px solid var(--rule);margin:15px 0 0;padding-top:10px}
+aside .brand{font:600 23px Cambria,serif;padding-bottom:1px}
+aside a:hover,aside a:focus{background:var(--rule)}
+main{margin-left:var(--nav);padding:0 5% 7em}
+article,header{max-width:820px;margin:0 auto;padding:2.3em 0;border-bottom:1px solid var(--rule)}
+header{font-size:15px;color:var(--muted);padding-top:3em}
+header p{font:1.46em/1.45 Cambria,serif;max-width:35em;margin:0 0 1em}
+.head{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:flex;gap:.4em;justify-content:space-between;flex-wrap:wrap}
+.head span+span{color:var(--muted)}
+h1{font:normal clamp(2.4em,5vw,4.8em)/1.08 Cambria,serif;letter-spacing:-.025em;color:var(--fg);margin:.23em 0}
+h2{margin:.45em 0 .72em;line-height:1.18;font-size:1.75em;letter-spacing:-.025em}
+h3{font-size:1.06em;color:var(--accent);line-height:1.32;margin:1.4em 0 .34em}
+p{margin:.65em 0}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--alt)}
+blockquote{margin:1em 0;padding:.1em 1em;background:var(--panel);border-left:3px solid var(--alt)}
+blockquote strong{color:var(--alt)}
+.equation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel);padding:10px 14px;margin:.5em 0;border-radius:4px}
+.mathsc,.tablewrap{overflow-x:auto}
+.mathsc{padding:.35em 0}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.09em;min-width:max-content;margin:auto}
+.tag{font-size:.78em;text-decoration:none;color:var(--muted);white-space:nowrap}
+.equation:target{outline:1px solid var(--accent)}
+.tablewrap{margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:.8em;font-variant-numeric:tabular-nums;line-height:1.36}
+th,td{border-bottom:1px solid var(--rule);padding:.6em .55em;white-space:nowrap;text-align:right}
+th{font-weight:600;background:var(--panel);color:var(--accent)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+figure{margin:.85em 0}
+svg{display:block;width:100%}
+figcaption{font-size:.78em;line-height:1.4;color:var(--muted)}
+li{padding-left:.15em;margin:.4em 0}
+@media screen and (max-width:980px){aside{display:none}main{margin:0}body{font-size:17px}.head span+span{display:none}h2{font-size:1.5em}}
+@page{size:A4;margin:16mm}
+@media print{
+:root{color-scheme:light;--bg:white;--fg:#142131;--muted:#435469;--panel:#f3f6f8;--rule:#cad6df;--accent:#006d67;--alt:#9c4800}
+body{font-size:10.8pt;line-height:1.4}
+aside,header{display:none}main,article{margin:0;padding:0;border:0;max-width:none}
+article+article{break-before:page}
+.head{font-size:.76em;border-bottom:1px solid var(--rule);padding-bottom:.7em}
+h2{font-size:1.75em;margin:.52em 0 .66em}
+h3{margin:1em 0 .38em}p{margin:.57em 0}
+blockquote{margin:.8em 0}
+a{text-decoration:none}
+.equation{padding:.32em .65em;margin:.3em 0}
+.mathsc,.tablewrap{overflow:visible}
+.mathsc{padding:.22em 0}
+.tablewrap{margin:.8em 0}
+table{font-size:.84em}th,td{padding:.37em .5em}
+article>:last-child{margin-bottom:0}
+}
+
+main{margin:auto;max-width:1080px;padding:0 5% 4em}
+article,header{max-width:100%;padding:1.8em 0}header{padding-top:2.4em}
+header h1{font-size:clamp(2.5em,5.2vw,4.2em)}header p{max-width:38em}
+h2{font-size:1.54em}nav{display:flex;gap:.65em 1.1em;flex-wrap:wrap;font:600 14px "Segoe UI",sans-serif}nav a{text-decoration:none}
+td{font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:none}
+.total td{font-weight:700;background:var(--panel)}
+.pos{color:var(--accent)}.neg{color:var(--alt)}figure{background:var(--panel);padding:1em}
+small,figcaption,footer{font:14px/1.5 "Segoe UI",sans-serif;color:var(--muted)}
+footer{padding:1.2em 0}svg{max-width:810px;margin:auto}
+.note{overflow-wrap:anywhere}.note td,.note th{white-space:normal;min-width:90px}.note h2{margin-top:1.65em}
+@media print{header{display:block}article+article{break-before:auto}nav,footer{display:none}table{font-size:.73em}figure,.tablewrap{break-inside:avoid}h2,h3{break-after:avoid}}
+
+header .tickers{font:600 12px/1.4 "Segoe UI",sans-serif;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;margin:0 0 .6em}
+header nav{font-size:13px;line-height:1.35;gap:.65em 1.3em}
+header nav a{white-space:nowrap}
+.terms{margin:1em 0;padding:.72em 1em;border-left:2px solid var(--accent);background:var(--panel);color:var(--muted);font:15px/1.5 "Segoe UI",sans-serif;letter-spacing:0}
+.terms div+div{margin-top:.34em}.terms b{color:var(--fg);margin-right:.35em}
+header .terms{font-size:14px;margin:1.1em 0}
+@media(max-width:550px){header nav{display:grid;grid-template-columns:1fr 1fr;gap:.75em .45em}header nav a{white-space:normal}header .terms,.terms{font-size:14px}}
+@media print{.terms{break-inside:avoid;font-size:9pt}header .tickers{display:none}}
+</style></head><body><main><header><div class="tickers">Companies and stock tickers</div><nav><a href="../index.html">Overview</a><a href="AAPL.html">Apple (AAPL)</a><a href="AMZN.html">Amazon (AMZN)</a><a href="GOOGL.html">Alphabet voting shares (GOOGL)</a><a href="META.html">Meta Platforms (META)</a><a href="MSFT.html">Microsoft (MSFT)</a><a href="NVDA.html">NVIDIA (NVDA)</a><a href="TSLA.html">Tesla (TSLA)</a><a href="../methods.html">Mathematics</a></nav><br/><div class="head">MSFT / research   /   31 December 2026 snapshot</div><h1>Microsoft · Business analysis</h1>
+<div class="terms"><div><b>Units</b> Amounts are in United States dollars ($ or USD). B after a number or currency sign means billion. M after a number or currency sign means million. Percent (%) means per hundred.</div><div><b>Dates</b> Fiscal year (FY) follows the company’s reporting calendar. Two digits give the year ending, such as 26 for 2026. Here 96 means 1996 and 00 means 2000. Q1 through Q4 are the first through fourth quarters of the stated year.</div><div><b>Reading the figures</b> In formulas, / means division. + and − indicate addition and subtraction or the sign of a change. = means equal. The caret ^ raises the preceding quantity to a power.</div></div><p><a href="MSFT.html">Return to MSFT results</a> · <a href="MSFT-valuation.html">Valuation study</a></p></header><article class="note"><h2>What must Azure earn on the new capital?</h2><p><strong>The business is growing faster than its cash yield on sales.</strong> Over the four quarters through September 2026, Microsoft earned $163.2 billion of operating profit on $346.4 billion of revenue, but just $60.0 billion of cash remained after cash purchases of property and equipment. The central question for 2027 is whether newly installed capacity produces enough additional cash to reverse that divergence. <a href="https://www.microsoft.com/investor/reports/ar26/index.html">FY26 annual accounts</a> · <a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/">September quarter</a></p>
+<h2>From selling code to operating infrastructure</h2>
+
+<div class="terms"><div><b data-term="BASIC">BASIC</b> Beginner’s All-purpose Symbolic Instruction Code, an early programming language.</div><div><b data-term="MITS">MITS</b> Micro Instrumentation and Telemetry Systems, maker of the Altair computer.</div><div><b data-term="IBM">IBM</b> International Business Machines, the computer manufacturer.</div><div><b data-term="PC">PC</b> Personal computer.</div><div><b data-term="MS-DOS">MS-DOS</b> Microsoft Disk Operating System, early operating software for personal computers.</div><div><b data-term="CEO">CEO</b> Chief executive officer, the company’s senior executive.</div><div><b data-term="OpenAI">OpenAI</b> The artificial intelligence company that develops language models and software.</div></div><ul>
+<li><strong>1975–1989.</strong> Paul Allen and Bill Gates licensed Altair BASIC to MITS. Microsoft records $16,005 in 1975 sales. IBM's 1981 PC shipped with MS-DOS, Microsoft went public March 13, 1986, and the earliest Office suite followed in 1989. Selling software across a growing installed base meant that Microsoft could reach buyers without manufacturing every computer. <a href="https://learn.microsoft.com/en-us/shows/history/history-of-microsoft-1975">1975 chronology</a> · <a href="https://news.microsoft.com/facts-about-microsoft/">Corporate milestones</a></li>
+<li><strong>1990–2010.</strong> Windows 3.0 and Windows 95 expanded the desktop franchise. Server software, Xbox and Bing extended the business beyond the desktop. Revenue rose from $9.05B in FY96 to $22.96B in FY00 and $62.48B in FY10. The latter decade's annualized growth was 10.5%, calculated as (62.484 / 22.956)^(1/10) − 1. By FY10 operating margin was 38.6%. <a href="https://news.microsoft.com/facts-about-microsoft/">History</a> · <a href="https://www.microsoft.com/investor/reports/ar00/highlights.htm">FY00</a> · <a href="https://www.microsoft.com/investor/reports/ar10/10k_fh_fin.html">FY10</a></li>
+<li><strong>2011–2020.</strong> Office 365 launched in 2011, before Satya Nadella became CEO in 2014. Office on iPad and the acquisition of LinkedIn in 2016 illustrate how Microsoft widened distribution beyond Windows. By FY20 commercial cloud revenue exceeded $50B. Subscriptions improved revenue visibility while hosting workloads transferred infrastructure spending to Microsoft. <a href="https://news.microsoft.com/facts-about-microsoft/">Corporate history</a> · <a href="https://www.microsoft.com/investor/reports/ar20/index.html">FY20 shareholder letter</a></li>
+<li><strong>2021–2026.</strong> By FY26 annual Azure revenue exceeded $100B and Microsoft 365 Copilot had over 30 million paid seats. The April 2026 partnership revision retained Microsoft’s access to OpenAI model and product intellectual property through 2032 on a nonexclusive basis. Microsoft must now defend its distribution, workflow integration and cost of serving customers even where competitors can offer similar models. <a href="https://www.microsoft.com/investor/reports/ar26/index.html">FY26 shareholder letter</a> · <a href="https://blogs.microsoft.com/blog/2026/04/27/the-next-phase-of-the-microsoft-openai-partnership/">April 27 agreement</a></li>
+</ul>
+<h2>What changed in the accounts</h2>
+<p>USD billions. Fiscal years end June 30. Operating margin divides operating profit by sales. Free cash flow here equals operating cash less cash additions to property and equipment. The trailing row adds the September 2026 quarter and removes September 2025 from FY26. <a href="https://www.microsoft.com/investor/reports/ar20/index.html">FY20 accounts</a> · <a href="https://www.microsoft.com/investor/reports/ar26/index.html">FY24–26 accounts</a> · <a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/">Q1 FY27 statements</a></p>
+
+<div class="terms"><div><b data-term="capex">capex</b> Capital expenditures, spending on long-lived assets such as buildings and equipment.</div></div><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th style="text-align: right;">Sales</th>
+<th style="text-align: right;">Operating margin</th>
+<th style="text-align: right;">Operating cash</th>
+<th style="text-align: right;">Cash capex</th>
+<th style="text-align: right;">Free cash</th>
+<th style="text-align: right;">Free cash / sales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY20</td>
+<td style="text-align: right;">143.015</td>
+<td style="text-align: right;">37.0%</td>
+<td style="text-align: right;">60.675</td>
+<td style="text-align: right;">15.441</td>
+<td style="text-align: right;">45.234</td>
+<td style="text-align: right;">31.6%</td>
+</tr>
+<tr>
+<td>FY24</td>
+<td style="text-align: right;">245.122</td>
+<td style="text-align: right;">44.6%</td>
+<td style="text-align: right;">118.548</td>
+<td style="text-align: right;">44.477</td>
+<td style="text-align: right;">74.071</td>
+<td style="text-align: right;">30.2%</td>
+</tr>
+<tr>
+<td>FY25</td>
+<td style="text-align: right;">281.724</td>
+<td style="text-align: right;">45.6%</td>
+<td style="text-align: right;">136.162</td>
+<td style="text-align: right;">64.551</td>
+<td style="text-align: right;">71.611</td>
+<td style="text-align: right;">25.4%</td>
+</tr>
+<tr>
+<td>FY26</td>
+<td style="text-align: right;">331.839</td>
+<td style="text-align: right;">46.8%</td>
+<td style="text-align: right;">182.935</td>
+<td style="text-align: right;">115.948</td>
+<td style="text-align: right;">66.987</td>
+<td style="text-align: right;">20.2%</td>
+</tr>
+<tr>
+<td>Trailing through September 2026</td>
+<td style="text-align: right;">346.445</td>
+<td style="text-align: right;">47.1%</td>
+<td style="text-align: right;">195.878</td>
+<td style="text-align: right;">135.921</td>
+<td style="text-align: right;">59.957</td>
+<td style="text-align: right;">17.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Between FY20 and FY26, sales compounded at 15.1% and free cash flow at 6.8%. Cash capex as a fraction of sales rose from 10.8% to 34.9%. Spending on longer-lived capacity reduces today's cash flow immediately. Operating profit reflects depreciation over time. Roughly three quarters of fiscal Q1's $45.2B investment measure went into shorter-lived assets, mainly processors. Hardware replacement cycles therefore matter even if construction eventually slows. <a href="https://www.microsoft.com/investor/reports/ar26/index.html">Annual report</a> · <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">October 28 call</a></p>
+<h2>September 2026 quarter, reconstructed</h2>
+<p><strong>Where growth came from.</strong> Microsoft changed to two reportable segments for FY27. Use the company's recast prior-year numbers. Azure added $10.781B of the $14.606B increase in quarterly sales, or 73.8%. Microsoft 365 cloud added $4.084B. Together they added $14.865B, leaving a $259M decline across the other product lines combined. The wider Agents and Infra segment generated 98.6% of incremental operating profit, calculated as ($40.558B − $32.718B) / ($45.915B − $37.961B). Azure revenue is part of the reported totals, so adding it again to Microsoft Cloud would inflate growth. <a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/">Product and segment tables</a></p>
+<p><strong>Reconstruct the new reporting boundaries.</strong> Microsoft restated FY26 Azure revenue to $101.938B and Microsoft 365 cloud to $100.299B. Add September 2026 and subtract September 2025 to obtain trailing revenue of $112.719B and $104.383B respectively. Together they generated 62.7% of trailing sales. The categories differ from the pre-September definitions of Azure and other cloud services and Microsoft 365 commercial products. <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526380280/d291965dex991.htm">Restatement, product revenue</a> · <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-ex99_1.htm">New classifications</a></p>
+
+<div class="terms"><div><b data-term="10-Q">10-Q</b> Quarterly filing with interim financial statements and management commentary.</div></div><p><strong>Pricing and mix.</strong> Microsoft 365 commercial cloud sales grew 17% as paid seats increased 5%. A rough revenue-per-seat signal is 1.17 / 1.05 − 1 = 11.4%. Period-end seats imperfectly represent quarterly users, and premium plans, usage and timing affect the result. Microsoft Cloud gross margin was 66%, down from 68% a year earlier and up from 65% in the June quarter even as Azure product margins improved. Higher Azure weight can reduce aggregate margins while improving underlying economics. <a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/metrics">Metrics history</a> · <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm">September 10-Q</a></p>
+
+<div class="terms"><div><b data-term="EPS">EPS</b> Earnings per share, the profit attributable to each common share on the stated accounting basis.</div><div><b data-term="GAAP">GAAP</b> Generally accepted accounting principles, the reporting rules used in the United States.</div></div><p><strong>Earnings quality.</strong> Reported diluted EPS rose from $3.72 to $4.92, up 32%. OpenAI investment marks reduced the earlier figure by $0.41 and increased the latest one by $0.03. Excluding them gives $4.13 and $4.89, or 18% growth. The investment swing supplied $0.44 of the $1.20 GAAP increase. This adjustment leaves in commercial revenue and costs associated with OpenAI. <a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/">Earnings reconciliation</a></p>
+<p><strong>Cash conversion.</strong> Operating cash increased $12.943B while cash capex increased $19.973B. The resulting $7.030B decline took free cash from $25.663B to $18.633B, down 27.4%. Management's $45.2B broader investment measure includes finance leases and differs in timing from $39.367B of cash purchases. The September filing also lists $1B of finance lease principal paid through financing cash flows. Subtracting that payment once gives an alternative $17.633B of quarterly cash after equipment purchases and lease principal. <a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/">Cash statements</a> · <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm">Lease note</a> · <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">Management definitions</a></p>
+<h2>How much future demand is already visible?</h2>
+<p>The September commercial remaining performance obligation was $677B, up 73%, with approximately 30% expected to become revenue within 12 months. That implies roughly $203B through September 2027, subject to timing and contract assumptions. It includes unearned revenue and commitments still to be invoiced. On the cost side $364.6B of mostly datacenter leases had yet to commence, some contingent, with starts extending from FY27 through FY34 and terms up to 20 years. Subtracting these two headline amounts would mix time horizons and financing conventions. <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm">September 10-Q, revenue recognition and leases</a></p>
+
+<div class="terms"><div><b data-term="CFO">CFO</b> Chief financial officer, the executive responsible for finance.</div></div><p><strong>Duration explains the apparent disconnect.</strong> Commercial commitments declined from $678B in June to $677B in September. Bookings fell 12% against large prior-year contracts. The portion expected to convert within a year grew 29% year over year, while the portion beyond one year grew 98%. For a 365-day forecast the 29% growth rate is the closer indicator of demand already contracted. Unexpected usage and new bookings still matter. <a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/metrics">Quarterly history</a> · <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">CFO remarks</a></p>
+
+<div class="terms"><div><b data-term="SEC">SEC</b> Securities and Exchange Commission, the United States securities regulator.</div></div><p>The October 29 underwriting agreement covered $25B of debt, including $23B at fixed rates. Multiplying each fixed tranche by its coupon and summing gives $1.284B of annualized gross interest before the two floating-rate tranches. Actual net expense depends on proceeds, reinvestment and refinancing. The December 2 dividend declaration of $0.98 is payable March 11, 2027, with a February 18 record date. Four unchanged payments would equal $3.92, a scenario requiring subsequent declarations. <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm">SEC debt terms</a> · <a href="https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/">Dividend declaration</a></p>
+<h2>Two defensible advantages and their limits</h2>
+<p><strong>Enterprise distribution.</strong> Microsoft can sell agent governance to teams already using its identity, security and management systems. At Ignite it reported more than 50 million agents in Agent 365. That measures agents rather than paid users, and a single customer can create many. The European Commission made commitments on Teams unbundling, interoperability and data portability binding in 2025. Customers in the European Economic Area can switch to lower-priced suites without Teams. Watch paid seats and premium revenue per user together to detect whether customers pay for additional features or merely activate bundled services. <a href="https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/">Ignite announcement</a> · <a href="https://ec.europa.eu/commission/presscorner/api/files/document/print/es/ip_25_2048/IP_25_2048_EN.pdf#page=2">European Commission decision</a></p>
+
+<div class="terms"><div><b data-term="GPU">GPU</b> Graphics processing unit, a processor suited to parallel calculations.</div></div><p><strong>Custom silicon.</strong> Microsoft announced in October that Maia 200 was running production workloads and forecast Maia 300 deployments in 2027. Its claim of 40% more tokens per megawatt than leading GPU systems implies 1 − 1/1.4 = 28.6% less power at equal token throughput, conditional on comparable workload, latency and utilization. If just one quarter of baseline inference electricity demand shifts, the illustrative fleet saving is 7.1% at fixed volume. Higher usage could absorb that saving. The comparison is the vendor's forecast and does not establish a lower total cost after hardware, software and financing. Track actual rollout and gross margin. <a href="https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/">Microsoft's Maia plan</a></p>
+<h2>2027 decisions that could change the forecast</h2>
+
+<div class="terms"><div><b data-term="FX">FX</b> Foreign exchange, the effect of currency conversion on the figures.</div></div><ol>
+<li><strong>December-quarter results, expected in early 2027.</strong> On October 28 management projected 49–50% constant-currency Azure growth and about 19% Microsoft 365 commercial cloud growth on the same basis. Segment outlooks sum to $96.0–97.1B revenue. At midpoints, $96.55B less $32.8B cost of sales and $18.55B operating expense gives $45.20B operating profit. Deduct $0.30B expected net other expense, assume 20% tax and hold diluted shares at 7.446B. The resulting $4.82 ex-investment EPS is the model’s pre-outage calculation. Check whether a miss comes from demand, capacity or pricing. <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">CFO outlook</a> · <a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/">Share count</a></li>
+<li><strong>December 1 update to that calculation.</strong> Management expects credits for the November outage to reduce Microsoft 365 commercial cloud growth by one to two points. To estimate the exposure, take December 2025 Microsoft Cloud of $51.5B, allow $0.05B for rounding and subtract Azure of $24.129B and at most $4.994B of industry solutions. That places the commercial cloud component above roughly $22.32B. Microsoft 365 cloud including consumers caps it at $24.466B. Applying the indicated growth impact gives roughly $223M–489M of quarterly credits. If costs stay fixed, the same tax and shares imply <strong>$4.77–4.80 EPS</strong> after credits. This isolates the credit effect before FX or other changes. Watch renewals for a more enduring cost to trust. <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/ubs-global-tech-conference">December 1 investor remarks</a> · <a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/metrics">Cloud definition and history</a> · <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526380280/d291965dex991.htm">Quarterly comparatives</a></li>
+<li><strong>January–June capacity deliveries.</strong> Management expects delayed third-party GPU capacity and accelerating capital spending in the fiscal second half. At $63.9B quarterly Microsoft Cloud revenue, a sustained one-point gross-margin change moves annualized EPS about $0.27 assuming 20% tax and 7.446B shares. That sensitivity holds operating expenses fixed. Watch for Azure deceleration together with deteriorating gross margin after capacity arrives. <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">Call</a> · <a href="https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast/">Cloud results</a></li>
+<li><strong>By autumn 2027.</strong> To restore FY24 free cash of $74.071B with hypothetical $170B of trailing cash capex, operating cash would need to reach $244.071B, 24.6% above September's trailing $195.878B. This is a stress test using cash purchases only. Management's separate $170B estimate refers to calendar 2026 spending including leases. Two quarters of expanding operating margins with shrinking cash margins would keep the recovery thesis unproven. <a href="https://www.microsoft.com/investor/reports/ar26/index.html">Historical cash statements</a> · <a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1">Investment outlook</a></li>
+</ol></article>
+<footer>Archived quantitative research · Split-adjusted prices in United States dollars · No portfolio positions or recommendations.<br/><a href="../index.html">Overview</a> · <a href="../methods.html">Derivations</a> · <a href="../docs/DATA.md">Data dictionary</a></footer></main></body></html>

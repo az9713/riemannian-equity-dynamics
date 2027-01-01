@@ -7,9 +7,10 @@ from html.parser import HTMLParser
 import csv,re
 
 ROOT=Path(__file__).resolve().parent
+DATA=ROOT/'data'
 T=set("AAPL AMZN GOOGL META MSFT NVDA TSLA".split())
 def rows(name):
-    with (ROOT/name).open(encoding='utf-8-sig',newline='') as f:
+    with (DATA/name).open(encoding='utf-8-sig',newline='') as f:
         return list(csv.DictReader(f))
 def near(x,y):
     assert isclose(float(x),float(y),rel_tol=1e-8,abs_tol=3e-7),(x,y)
@@ -23,19 +24,33 @@ class Links(HTMLParser):
         if 'id' in a:self.ids.add(a['id'])
         if tag=='a':self.links.append(a['href'])
 pages={}
-for f in ROOT.glob('*.html'):
+for f in [*ROOT.glob('*.html'), *(ROOT/'companies').glob('*.html')]:
+    if f.name=='404.html':continue
     d=Links()
     d.feed(f.read_text(encoding='utf-8'))
-    pages[f.name]=d
+    pages[f.relative_to(ROOT).as_posix()]=d
 for k,d in pages.items():
     for url in d.links:
         if url.startswith(('https://','http://')):continue
         f,_,anchor=url.partition('#')
-        assert (ROOT/(f or k)).is_file(),(k,url)
-        if anchor:assert anchor in pages[f or k].ids,(k,url)
+        target=((ROOT/k).parent/f if f else ROOT/k).resolve()
+        assert target.is_file(),(k,url)
+        key=target.relative_to(ROOT).as_posix()
+        if anchor:assert anchor in pages[key].ids,(k,url)
 readme=(ROOT/'README.md').read_text(encoding='utf-8')
-assert set(pages)==set(re.findall(r'https://az9713\.github\.io/riemannian-equity-dynamics/([\w-]+\.html)',readme))
-for f in ROOT.glob('*.csv'):
+assert set(pages)==set(re.findall(r'https://az9713\.github\.io/riemannian-equity-dynamics/([\w/-]+\.html)',readme))
+for doc in [ROOT/'README.md', *(ROOT/'docs').glob('*.md')]:
+    for url in re.findall(r'\]\(([^)]+)\)',doc.read_text(encoding='utf-8')):
+        if url.startswith(('https://','http://')):continue
+        path,_,anchor=url.partition('#')
+        target=(doc.parent/path).resolve()
+        assert target.exists(),(doc,url)
+        if anchor:assert anchor in pages[target.relative_to(ROOT).as_posix()].ids,(doc,url)
+for doc in [*(ROOT/k for k in pages), ROOT/'README.md', *(ROOT/'docs').glob('*.md')]:
+    content=doc.read_text(encoding='utf-8')
+    for command in re.findall(r'python ([\w/-]+\.py)\b',content):
+        assert (ROOT/command).is_file(),(doc,command)
+for f in DATA.glob('*.csv'):
     x=rows(f.name)
     if 'ticker' in x[0]:
         assert set(v['ticker'] for v in x)-{'Pooled'}==T,f
