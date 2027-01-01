@@ -60,3 +60,5 @@
 !/revisions.py
 !/shrinkage.py
 !/shrinkage-tests.csv
+!/bayes.py
+!/bayes-tests.csv
