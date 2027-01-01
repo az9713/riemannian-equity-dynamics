@@ -50,3 +50,7 @@
 !/earnings_inputs.py
 !/earnings-inputs.csv
 !/earnings-tests.csv
+!/consensus.py
+!/consensus_inputs.py
+!/consensus-inputs.csv
+!/consensus-tests.csv
