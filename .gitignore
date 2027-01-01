@@ -70,3 +70,7 @@
 !/decade-inputs.csv
 !/decade-tests.csv
 !/decade-inference.csv
+!/benchmark.py
+!/benchmark-inputs.csv
+!/benchmark-tests.csv
+!/benchmark-results.csv
