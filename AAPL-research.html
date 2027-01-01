@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apple · Business analysis · Magnificent Seven</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10161e;--panel:#151f2a;--fg:#e2e9f0;--muted:#adbecd;--accent:#76dec9;--alt:#ffc074;--rule:#344353;--nav:265px}
+html{scroll-padding-top:18px;background:var(--bg);color:var(--fg)}
+body{margin:0;font:18px/1.62 Cambria,Georgia,serif}
+aside,header,.head,h2,h3,table,.tag,figcaption{font-family:"Segoe UI",Arial,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;overflow:auto;width:var(--nav);padding:29px 14px;background:var(--panel);border-right:1px solid var(--rule);font-size:14px}
+aside a{display:block;padding:5px 10px;color:var(--fg);text-decoration:none}
+aside a span{display:inline-block;width:28px;color:var(--accent);font:12px Consolas,monospace}
+aside p{color:var(--muted);margin:0 10px 18px;font-size:13px}
+aside p:last-child{border-top:1px solid var(--rule);margin:15px 0 0;padding-top:10px}
+aside .brand{font:600 23px Cambria,serif;padding-bottom:1px}
+aside a:hover,aside a:focus{background:var(--rule)}
+main{margin-left:var(--nav);padding:0 5% 7em}
+article,header{max-width:820px;margin:0 auto;padding:2.3em 0;border-bottom:1px solid var(--rule)}
+header{font-size:15px;color:var(--muted);padding-top:3em}
+header p{font:1.46em/1.45 Cambria,serif;max-width:35em;margin:0 0 1em}
+.head{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:flex;gap:.4em;justify-content:space-between;flex-wrap:wrap}
+.head span+span{color:var(--muted)}
+h1{font:normal clamp(2.4em,5vw,4.8em)/1.08 Cambria,serif;letter-spacing:-.025em;color:var(--fg);margin:.23em 0}
+h2{margin:.45em 0 .72em;line-height:1.18;font-size:1.75em;letter-spacing:-.025em}
+h3{font-size:1.06em;color:var(--accent);line-height:1.32;margin:1.4em 0 .34em}
+p{margin:.65em 0}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--alt)}
+blockquote{margin:1em 0;padding:.1em 1em;background:var(--panel);border-left:3px solid var(--alt)}
+blockquote strong{color:var(--alt)}
+.equation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel);padding:10px 14px;margin:.5em 0;border-radius:4px}
+.mathsc,.tablewrap{overflow-x:auto}
+.mathsc{padding:.35em 0}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.09em;min-width:max-content;margin:auto}
+.tag{font-size:.78em;text-decoration:none;color:var(--muted);white-space:nowrap}
+.equation:target{outline:1px solid var(--accent)}
+.tablewrap{margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:.8em;font-variant-numeric:tabular-nums;line-height:1.36}
+th,td{border-bottom:1px solid var(--rule);padding:.6em .55em;white-space:nowrap;text-align:right}
+th{font-weight:600;background:var(--panel);color:var(--accent)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+figure{margin:.85em 0}
+svg{display:block;width:100%}
+figcaption{font-size:.78em;line-height:1.4;color:var(--muted)}
+li{padding-left:.15em;margin:.4em 0}
+@media screen and (max-width:980px){aside{display:none}main{margin:0}body{font-size:17px}.head span+span{display:none}h2{font-size:1.5em}}
+@page{size:A4;margin:16mm}
+@media print{
+:root{color-scheme:light;--bg:white;--fg:#142131;--muted:#435469;--panel:#f3f6f8;--rule:#cad6df;--accent:#006d67;--alt:#9c4800}
+body{font-size:10.8pt;line-height:1.4}
+aside,header{display:none}main,article{margin:0;padding:0;border:0;max-width:none}
+article+article{break-before:page}
+.head{font-size:.76em;border-bottom:1px solid var(--rule);padding-bottom:.7em}
+h2{font-size:1.75em;margin:.52em 0 .66em}
+h3{margin:1em 0 .38em}p{margin:.57em 0}
+blockquote{margin:.8em 0}
+a{text-decoration:none}
+.equation{padding:.32em .65em;margin:.3em 0}
+.mathsc,.tablewrap{overflow:visible}
+.mathsc{padding:.22em 0}
+.tablewrap{margin:.8em 0}
+table{font-size:.84em}th,td{padding:.37em .5em}
+article>:last-child{margin-bottom:0}
+}
+
+main{margin:auto;max-width:1080px;padding:0 5% 4em}
+article,header{max-width:100%;padding:1.8em 0}header{padding-top:2.4em}
+header h1{font-size:clamp(2.5em,5.2vw,4.2em)}header p{max-width:38em}
+h2{font-size:1.54em}nav{display:flex;gap:.65em 1.1em;flex-wrap:wrap;font:600 14px "Segoe UI",sans-serif}nav a{text-decoration:none}
+td{font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:none}
+.total td{font-weight:700;background:var(--panel)}
+.pos{color:var(--accent)}.neg{color:var(--alt)}figure{background:var(--panel);padding:1em}
+small,figcaption,footer{font:14px/1.5 "Segoe UI",sans-serif;color:var(--muted)}
+footer{padding:1.2em 0}svg{max-width:810px;margin:auto}
+.note{overflow-wrap:anywhere}.note td,.note th{white-space:normal;min-width:90px}.note h2{margin-top:1.65em}
+@media print{header{display:block}article+article{break-before:auto}nav,footer{display:none}table{font-size:.73em}figure,.tablewrap{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head><body><main><header><nav><a href="index.html">Overview</a><a href="AAPL.html">AAPL</a><a href="AMZN.html">AMZN</a><a href="GOOGL.html">GOOGL</a><a href="META.html">META</a><a href="MSFT.html">MSFT</a><a href="NVDA.html">NVDA</a><a href="TSLA.html">TSLA</a><a href="methods.html">Mathematics</a></nav><br><div class="head">AAPL / research &nbsp; / &nbsp; 31 Dec 2026 snapshot</div><h1>Apple · Business analysis</h1><p><a href="AAPL.html">Return to AAPL results</a> · <a href="AAPL-valuation.html">Valuation study</a></p></header><article class="note"><h2>Can the installed base protect earnings as component costs rise?</h2><p><strong>What matters in 2027.</strong> Apple earned 40.2% of fiscal 2026 gross profit from Services on just 25.8% of sales. Yet the iPhone alone supplied 71.0% of incremental sales. The stock therefore depends on two separate outcomes. Customers must keep paying for premium devices, and Apple must retain the economics of distributing services on them. The first major test is the December quarter, whose management outlook implies only about 1.5% EPS growth at midpoint under the assumptions below. <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">FY26 Form 10-K, items 7–8</a> · <a href="https://stockanalysis.com/stocks/aapl/transcripts/702819-q4-2026/">November 2 call</a></p>
+<h2>From computers to a distribution platform</h2>
+<ul>
+<li><strong>1976–1980.</strong> Founded on April 1, 1976, Apple built its early business around personal computers including the Apple II, later expanding with Macintosh. Its December 12, 1980 IPO priced at $22. The subsequent five splits multiplied the original share count by 224, equivalent to $0.0982 per current share at the offering. An IPO offer price differs from the first exchange close. <a href="https://www.apple.com/newsroom/2026/03/apple-to-celebrate-50-years-of-thinking-different/">Apple history</a> · <a href="https://investor.apple.com/faq/">Investor FAQ</a></li>
+<li><strong>1997–1998.</strong> Apple bought NeXT for $427M, reconnecting it with cofounder Steve Jobs. The turnaround involved more than an improvement in product demand. Sales fell 16.1% from $7.081B to $5.941B, yet operating expenses fell $1.220B and gross profit rose $111M. Together these explain the $1.331B improvement from a $1.070B operating loss to a $261M operating profit. The 1997 cost base included $375M of acquired in-process R&amp;D, making a straight-line extrapolation misleading. <a href="https://d1lge852tjjqow.cloudfront.net/CIK-0000320193/19cdeb31-2f1d-4fcb-a4a5-cdef6954f12e.pdf#page=37">FY98 annual report, operations and NeXT acquisition</a> · <a href="https://www.sec.gov/Archives/edgar/data/320193/000104746998044981/0001047469-98-044981-index.htm">SEC filing record</a></li>
+<li><strong>2003–2008.</strong> The iTunes Music Store linked hardware to digital purchases. The 2007 iPhone combined communications, media and internet access. In July 2008 the App Store crossed 10M downloads in its opening weekend. The economic change was that outside developers could increase the usefulness of Apple hardware while Apple controlled a distribution channel. <a href="https://www.apple.com/newsroom/2003/04/28Apple-Launches-the-iTunes-Music-Store/">iTunes</a> · <a href="https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html">iPhone</a> · <a href="https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/">App Store</a></li>
+<li><strong>2015–2026.</strong> The iPhone represented 66.3% of FY15 sales, 50.2% in FY20 and 53.1% in FY26. Apple's 2020 Mac silicon transition extended control over chip design. In September 2026 John Ternus became CEO, and Apple introduced iPhone Duo with its A20 Pro chip and Siri AI. The test for these design investments is whether the premium mix and retention gains cover memory, engineering and inference costs. <a href="https://www.sec.gov/Archives/edgar/data/320193/000119312515356351/d17062d10k.htm">FY15</a> · <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/aapl-20200926.htm">FY20</a> · <a href="https://www.apple.com/newsroom/2020/06/apple-announces-mac-transition-to-apple-silicon/">Mac silicon</a> · <a href="https://www.apple.com/newsroom/2026/04/tim-cook-to-become-apple-executive-chairman-john-ternus-to-become-apple-ceo/">Succession</a> · <a href="https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/">Duo</a> · <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">FY26</a></li>
+</ul>
+<h2>Long-run economics</h2>
+<p>Apple fiscal years in nominal USD billions. Net margin equals net income divided by net sales. The 2007 row uses the retrospectively revised filing for revenue recognition. Each fiscal year links to its source.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Fiscal year</th>
+<th style="text-align: right;">Sales</th>
+<th style="text-align: right;">Net income</th>
+<th style="text-align: right;">Net margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://d1lge852tjjqow.cloudfront.net/CIK-0000320193/19cdeb31-2f1d-4fcb-a4a5-cdef6954f12e.pdf#page=37">1997</a></td>
+<td style="text-align: right;">7.081</td>
+<td style="text-align: right;">−1.045</td>
+<td style="text-align: right;">−14.8%</td>
+</tr>
+<tr>
+<td><a href="https://d1lge852tjjqow.cloudfront.net/CIK-0000320193/19cdeb31-2f1d-4fcb-a4a5-cdef6954f12e.pdf#page=37">1998</a></td>
+<td style="text-align: right;">5.941</td>
+<td style="text-align: right;">0.309</td>
+<td style="text-align: right;">5.2%</td>
+</tr>
+<tr>
+<td><a href="https://www.sec.gov/Archives/edgar/data/320193/000119312510012091/d10ka.htm">2007</a></td>
+<td style="text-align: right;">24.578</td>
+<td style="text-align: right;">3.495</td>
+<td style="text-align: right;">14.2%</td>
+</tr>
+<tr>
+<td><a href="https://www.sec.gov/Archives/edgar/data/320193/000119312515356351/d17062d10k.htm">2015</a></td>
+<td style="text-align: right;">233.715</td>
+<td style="text-align: right;">53.394</td>
+<td style="text-align: right;">22.8%</td>
+</tr>
+<tr>
+<td><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/aapl-20200926.htm">2020</a></td>
+<td style="text-align: right;">274.515</td>
+<td style="text-align: right;">57.411</td>
+<td style="text-align: right;">20.9%</td>
+</tr>
+<tr>
+<td><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">2024</a></td>
+<td style="text-align: right;">391.035</td>
+<td style="text-align: right;">93.736</td>
+<td style="text-align: right;">24.0%</td>
+</tr>
+<tr>
+<td><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">2025</a></td>
+<td style="text-align: right;">416.161</td>
+<td style="text-align: right;">112.010</td>
+<td style="text-align: right;">26.9%</td>
+</tr>
+<tr>
+<td><a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">2026</a></td>
+<td style="text-align: right;">478.834</td>
+<td style="text-align: right;">132.175</td>
+<td style="text-align: right;">27.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>From FY20 to FY26, revenue grew at (478.834 / 274.515)^(1/6) − 1 = 9.7% annually. Net income compounded at 14.9%. Part of that advantage came from spreading costs and improving mix. FY26 R&amp;D rose $11.215B, absorbing the equivalent of 96.4% of the $11.629B increase in Services gross profit. That compares magnitudes only. Apple does not allocate the full R&amp;D bill to Services. <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019320000096/aapl-20200926.htm">FY20 statements</a> · <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">FY26 gross margin and expenses</a></p>
+<h2>What actually drove FY26</h2>
+<p><strong>Demand.</strong> Of the $62.673B annual sales increase, $44.512B came from iPhone and $14.143B from Services. Greater China accounted for $18.001B of growth, or 28.7%, on a different breakdown of the same revenue. Adding geography to product contributions would double count sales. Apple attributed iPhone growth to Pro models. Flat iPad and wearables sales leave little evidence that every hardware category participated in the surge. <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">10-K, segment and category performance</a></p>
+<p><strong>Pricing power.</strong> More than 2.5B active devices give Apple a channel for subscriptions, cloud storage and app purchases. These devices include multiple devices per user. Services earned $93.943B gross profit on $123.301B sales, compared with $139.659B on $355.533B for products. The ratio of those gross margins is 1.94. Each incremental dollar of Services revenue produces nearly twice the gross profit if average margins hold. App distribution terms, licensing economics and AI operating costs can all change this ratio. <a href="https://stockanalysis.com/stocks/aapl/transcripts/702819-q4-2026/">Q4 call</a> · <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">10-K, gross margin</a> · <a href="https://www.apple.com/newsroom/2026/08/apple-announces-changes-for-apps-in-the-european-union/">EU business terms</a></p>
+<p><strong>Earnings quality.</strong> FY26 diluted EPS was $8.98. Removing the reported $0.11 June and $0.05 September tariff-refund benefits gives about $8.82 using rounded quarterly amounts. Separately, applying FY25's 15.005B diluted shares to FY26 net income gives $8.81, implying approximately $0.17 of share-count support. The two calculations answer different questions. <a href="https://www.apple.com/newsroom/2026/07/apple-reports-third-quarter-results/">June release</a> · <a href="https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/">September release</a> · <a href="https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf#page=1">Annual share counts</a></p>
+<p><strong>Cash.</strong> FY26 operating cash of $145.097B less cash capital spending of $9.041B gave $136.056B of free cash flow. Repurchases and dividends consumed $102.111B, or 75.1%. Inventory used $8.905B of cash while payables supplied $12.171B. Apple had $82.7B of manufacturing commitments payable within 12 months. Treat those as future procurement exposure, avoiding a second deduction from forecast cash flow that already includes purchases. <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">10-K, cash flow and purchase obligations</a></p>
+<h2>Two late developments that change the 2027 test</h2>
+<p><strong>Coverage of AI features.</strong> On December 14, Apple added four languages to Siri AI, while the beta remained unavailable on iPhones and iPads in the EU. Applying a uniform AI-driven upgrade uplift to every active device would exaggerate the addressable market. The proprietary installed base creates a distribution advantage, but some regions incur development costs well before local users can access the features. Keep device upgrades separate from any future paid AI conversion assumption. <a href="https://www.apple.com/newsroom/2026/12/apple-expands-siri-ai-to-be-even-more-helpful-with-27-3-software-updates/">December 14 feature and availability notes</a></p>
+<p><strong>Distribution economics.</strong> Apple announced a 26% standard commission for qualifying EU App Store transactions using its payment system, with a number of categories at 15%. New terms effective October 1 also set a 5% commission on digital transactions in apps distributed outside the App Store. As a mechanical stress, moving $1B of comparable eligible billings from the 26% channel to the 5% channel would reduce gross commission revenue by $210M. With unchanged costs, a 17% tax rate and 14.720B shares, the annual EPS cost would be roughly $0.012. Actual migration, eligible billings and avoided costs are unknown. These rates cannot be applied to total Services sales. <a href="https://www.apple.com/newsroom/2026/08/apple-announces-changes-for-apps-in-the-european-union/">Apple announcement</a> · <a href="https://developer.apple.com/news?id=gmws0jgp">Developer terms</a> · <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">Tax and share inputs</a></p>
+<h2>A falsifiable 2027 scorecard</h2>
+<p><strong>First earnings release.</strong> The December quarter is fiscal Q1 2027. On November 2 management projected 7–10% sales growth, 8–9% Services growth, 45–46% gross margin, $20.4–20.8B operating expense, roughly $0.3B net other income before investment marks and 17% tax. Applying midpoint assumptions to $143.8B prior-year sales gives $156.0B. With an assumed 14.6B diluted shares, EPS ≈ [(143.8 × 1.085 × 0.455 − 20.6 + 0.3) × 0.83] / 14.6 = <strong>$2.88</strong> versus $2.84 a year earlier. Pairing unfavorable and favorable endpoints yields $2.77–2.99. These EPS figures are calculations, not issuer guidance. <a href="https://stockanalysis.com/stocks/aapl/transcripts/702819-q4-2026/">Management outlook</a> · <a href="https://www.apple.com/newsroom/2026/01/apple-reports-first-quarter-results/">Prior quarter a year earlier</a> · <a href="https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf#page=1">Share-count anchor</a></p>
+<p><strong>Subsequent quarterly tests.</strong> Use FY26 as a fixed exposure base, a 17% tax rate and 14.720B shares. For sales shocks, multiply change in sales by assumed gross margin, then by 0.83 and divide by shares. Hold operating costs flat. For a margin shock, multiply the relevant sales base by the margin change. Each row stands alone. Apple discloses aggregate product margins, so iPhone sensitivity uses a proxy. <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">10-K inputs and memory warnings</a></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Illustrative miss versus a forecast</th>
+<th>Calculation in USD billions before tax</th>
+<th style="text-align: right;">Annual EPS change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>iPhone growth 5 points lower</td>
+<td>254.098 × −5% × 39.3%</td>
+<td style="text-align: right;">−$0.28</td>
+</tr>
+<tr>
+<td>Services growth 5 points lower</td>
+<td>123.301 × −5% × 76.2%</td>
+<td style="text-align: right;">−$0.26</td>
+</tr>
+<tr>
+<td>Products gross margin 1 point lower</td>
+<td>355.533 × −1%</td>
+<td style="text-align: right;">−$0.20</td>
+</tr>
+<tr>
+<td>Greater China sales 10% below baseline, product margin proxy</td>
+<td>82.378 × −10% × 39.3%</td>
+<td style="text-align: right;">−$0.18</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Decision rule.</strong> Below 45% December gross margin alongside below 8% Services growth would weaken both sources of earnings support. For the next two quarters track inventory, manufacturing commitments and Products gross margin together. A rebound in margin with stable demand would support the pricing-power thesis. Persistent inventory buildup alongside falling margin would argue that premium pricing is losing its ability to absorb component costs. Apple flagged worsening memory and storage conditions. Treat the thresholds as research rules, not trading instructions. <a href="https://stockanalysis.com/stocks/aapl/transcripts/702819-q4-2026/">Management outlook</a> · <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">Supply disclosures</a></p></article><footer>Archived quantitative research · Split-adjusted USD prices · No portfolio positions or recommendations.<br><a href="index.html">Overview</a> · <a href="methods.html">Derivations</a> · <a href="README.md">Data dictionary</a></footer></main></body></html>

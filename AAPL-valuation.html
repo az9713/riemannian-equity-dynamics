@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apple · Valuation · Magnificent Seven</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10161e;--panel:#151f2a;--fg:#e2e9f0;--muted:#adbecd;--accent:#76dec9;--alt:#ffc074;--rule:#344353;--nav:265px}
+html{scroll-padding-top:18px;background:var(--bg);color:var(--fg)}
+body{margin:0;font:18px/1.62 Cambria,Georgia,serif}
+aside,header,.head,h2,h3,table,.tag,figcaption{font-family:"Segoe UI",Arial,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;overflow:auto;width:var(--nav);padding:29px 14px;background:var(--panel);border-right:1px solid var(--rule);font-size:14px}
+aside a{display:block;padding:5px 10px;color:var(--fg);text-decoration:none}
+aside a span{display:inline-block;width:28px;color:var(--accent);font:12px Consolas,monospace}
+aside p{color:var(--muted);margin:0 10px 18px;font-size:13px}
+aside p:last-child{border-top:1px solid var(--rule);margin:15px 0 0;padding-top:10px}
+aside .brand{font:600 23px Cambria,serif;padding-bottom:1px}
+aside a:hover,aside a:focus{background:var(--rule)}
+main{margin-left:var(--nav);padding:0 5% 7em}
+article,header{max-width:820px;margin:0 auto;padding:2.3em 0;border-bottom:1px solid var(--rule)}
+header{font-size:15px;color:var(--muted);padding-top:3em}
+header p{font:1.46em/1.45 Cambria,serif;max-width:35em;margin:0 0 1em}
+.head{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:flex;gap:.4em;justify-content:space-between;flex-wrap:wrap}
+.head span+span{color:var(--muted)}
+h1{font:normal clamp(2.4em,5vw,4.8em)/1.08 Cambria,serif;letter-spacing:-.025em;color:var(--fg);margin:.23em 0}
+h2{margin:.45em 0 .72em;line-height:1.18;font-size:1.75em;letter-spacing:-.025em}
+h3{font-size:1.06em;color:var(--accent);line-height:1.32;margin:1.4em 0 .34em}
+p{margin:.65em 0}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--alt)}
+blockquote{margin:1em 0;padding:.1em 1em;background:var(--panel);border-left:3px solid var(--alt)}
+blockquote strong{color:var(--alt)}
+.equation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel);padding:10px 14px;margin:.5em 0;border-radius:4px}
+.mathsc,.tablewrap{overflow-x:auto}
+.mathsc{padding:.35em 0}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.09em;min-width:max-content;margin:auto}
+.tag{font-size:.78em;text-decoration:none;color:var(--muted);white-space:nowrap}
+.equation:target{outline:1px solid var(--accent)}
+.tablewrap{margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:.8em;font-variant-numeric:tabular-nums;line-height:1.36}
+th,td{border-bottom:1px solid var(--rule);padding:.6em .55em;white-space:nowrap;text-align:right}
+th{font-weight:600;background:var(--panel);color:var(--accent)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+figure{margin:.85em 0}
+svg{display:block;width:100%}
+figcaption{font-size:.78em;line-height:1.4;color:var(--muted)}
+li{padding-left:.15em;margin:.4em 0}
+@media screen and (max-width:980px){aside{display:none}main{margin:0}body{font-size:17px}.head span+span{display:none}h2{font-size:1.5em}}
+@page{size:A4;margin:16mm}
+@media print{
+:root{color-scheme:light;--bg:white;--fg:#142131;--muted:#435469;--panel:#f3f6f8;--rule:#cad6df;--accent:#006d67;--alt:#9c4800}
+body{font-size:10.8pt;line-height:1.4}
+aside,header{display:none}main,article{margin:0;padding:0;border:0;max-width:none}
+article+article{break-before:page}
+.head{font-size:.76em;border-bottom:1px solid var(--rule);padding-bottom:.7em}
+h2{font-size:1.75em;margin:.52em 0 .66em}
+h3{margin:1em 0 .38em}p{margin:.57em 0}
+blockquote{margin:.8em 0}
+a{text-decoration:none}
+.equation{padding:.32em .65em;margin:.3em 0}
+.mathsc,.tablewrap{overflow:visible}
+.mathsc{padding:.22em 0}
+.tablewrap{margin:.8em 0}
+table{font-size:.84em}th,td{padding:.37em .5em}
+article>:last-child{margin-bottom:0}
+}
+
+main{margin:auto;max-width:1080px;padding:0 5% 4em}
+article,header{max-width:100%;padding:1.8em 0}header{padding-top:2.4em}
+header h1{font-size:clamp(2.5em,5.2vw,4.2em)}header p{max-width:38em}
+h2{font-size:1.54em}nav{display:flex;gap:.65em 1.1em;flex-wrap:wrap;font:600 14px "Segoe UI",sans-serif}nav a{text-decoration:none}
+td{font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:none}
+.total td{font-weight:700;background:var(--panel)}
+.pos{color:var(--accent)}.neg{color:var(--alt)}figure{background:var(--panel);padding:1em}
+small,figcaption,footer{font:14px/1.5 "Segoe UI",sans-serif;color:var(--muted)}
+footer{padding:1.2em 0}svg{max-width:810px;margin:auto}
+.note{overflow-wrap:anywhere}.note td,.note th{white-space:normal;min-width:90px}.note h2{margin-top:1.65em}
+@media print{header{display:block}article+article{break-before:auto}nav,footer{display:none}table{font-size:.73em}figure,.tablewrap{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head><body><main><header><nav><a href="index.html">Overview</a><a href="AAPL.html">AAPL</a><a href="AMZN.html">AMZN</a><a href="GOOGL.html">GOOGL</a><a href="META.html">META</a><a href="MSFT.html">MSFT</a><a href="NVDA.html">NVDA</a><a href="TSLA.html">TSLA</a><a href="methods.html">Mathematics</a></nav><br><div class="head">AAPL / valuation &nbsp; / &nbsp; 31 Dec 2026 snapshot</div><h1>Apple · Valuation</h1><p><a href="AAPL.html">Return to AAPL results</a> · <a href="AAPL-research.html">Business analysis</a></p></header><article class="note"><h2>How much margin recovery is already in the price?</h2><p><strong>Apple could grow modeled earnings per share 13.6% and deliver only a 2.0% return including dividends.</strong> The base case values FY28 earnings at 33×, below the 36.85× implied by the model’s FY27 estimate. With the same earnings, a 10% gross return requires 35.58×. The largest question for an owner is how much of the current valuation premium survives a hardware cost squeeze. <a href="https://stockanalysis.com/stocks/aapl/history/">Opening price</a> · <a href="https://stockanalysis.com/stocks/aapl/financials/ratios/">Historical valuation</a></p>
+<h2>1 · Freeze the price and financial evidence</h2>
+<p>Apple closed at <strong>$337.33 on December 31, 2026</strong>, verified against the dated rows at <a href="https://stockanalysis.com/stocks/aapl/history/">Stock Analysis</a> and <a href="https://finance.yahoo.com/quote/AAPL/history/?d=1129">Yahoo Finance</a>. The S&amp;P Global panel of 44 analysts showed a mean one-year price of $350.33, median $360 and range $250–425. The page lists December 21 as the latest data update. It reports adjusted EPS forecasts of $9.41 for FY27 and $10.57 for FY28. Their accounting basis and rolling forecast dates may differ from the model below. <a href="https://stockanalysis.com/stocks/aapl/forecast/">Forecast snapshot</a></p>
+<p>For the September 26, 2026 fiscal year, product sales totaled $355.533B and Services $123.301B. Product gross margin was 39.3% versus 76.2% in Services. Services produced 40.2% of gross profit from 25.8% of sales. R&amp;D rose 32% to $45.765B. With $75.539B of total operating expenses, Apple earned $158.063B of operating income and $8.98 per diluted share. That makes the opening price 37.56× reported trailing EPS. <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">FY26 10-K, pp. 26–28 and 32</a></p>
+<p>The latest quarter included roughly one gross-margin point and $0.05 of EPS from tariff refunds. Removing those benefits gives roughly 46.9% gross margin and $2.05 of EPS. Management's December-quarter outlook was 7–10% revenue growth, 8–9% Services growth, gross margin of 45–46% and $20.4–20.8B of operating expense. Management identified memory costs and the Siri AI rollout as headwinds. The quarter's results were still unreported at the cutoff. <a href="https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/">Apple November 2 release</a> · <a href="https://stockanalysis.com/stocks/aapl/transcripts/702819-q4-2026/">CFO comments on the earnings call</a></p>
+<h2>2 · Derive a comparable entry and exit denominator</h2>
+<p>At the December 2026 close the current fiscal year is FY27. One year later it will be FY28. Estimate each year's diluted EPS as <strong>[(product sales × product margin) + (Services sales × Services margin) − operating expenses + net other income] × (1 − tax rate) / diluted shares</strong>. Assume $1.2B of net other income and 17% tax in all columns, close to FY26's $1.174B and $27.062B / $159.237B. Keep stock compensation in expenses and assume no repeat of exceptional tariff refunds. All remaining entries are scenario assumptions or derived results, in billions of dollars or shares except per-share data, multiples and percentages. <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">Reported financial anchors</a></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th style="text-align: right;">FY27 entry</th>
+<th style="text-align: right;">FY28 bear</th>
+<th style="text-align: right;">FY28 base</th>
+<th style="text-align: right;">FY28 bull</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product sales</td>
+<td style="text-align: right;">386</td>
+<td style="text-align: right;">362</td>
+<td style="text-align: right;">414</td>
+<td style="text-align: right;">442</td>
+</tr>
+<tr>
+<td>Services sales</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">158</td>
+</tr>
+<tr>
+<td>Total sales</td>
+<td style="text-align: right;">522</td>
+<td style="text-align: right;">502</td>
+<td style="text-align: right;">565</td>
+<td style="text-align: right;">600</td>
+</tr>
+<tr>
+<td>Product gross margin</td>
+<td style="text-align: right;">35.7%</td>
+<td style="text-align: right;">33.8%</td>
+<td style="text-align: right;">37.0%</td>
+<td style="text-align: right;">39.3%</td>
+</tr>
+<tr>
+<td>Services gross margin</td>
+<td style="text-align: right;">75.5%</td>
+<td style="text-align: right;">73.6%</td>
+<td style="text-align: right;">75.0%</td>
+<td style="text-align: right;">76.5%</td>
+</tr>
+<tr>
+<td>Gross profit</td>
+<td style="text-align: right;">240.482</td>
+<td style="text-align: right;">225.396</td>
+<td style="text-align: right;">266.430</td>
+<td style="text-align: right;">294.576</td>
+</tr>
+<tr>
+<td>Operating expenses</td>
+<td style="text-align: right;">82.3</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">93</td>
+</tr>
+<tr>
+<td>Operating profit</td>
+<td style="text-align: right;">158.182</td>
+<td style="text-align: right;">137.396</td>
+<td style="text-align: right;">176.430</td>
+<td style="text-align: right;">201.576</td>
+</tr>
+<tr>
+<td>Diluted shares</td>
+<td style="text-align: right;">14.45</td>
+<td style="text-align: right;">14.30</td>
+<td style="text-align: right;">14.18</td>
+<td style="text-align: right;">14.05</td>
+</tr>
+<tr>
+<td>Diluted EPS</td>
+<td style="text-align: right;">$9.155</td>
+<td style="text-align: right;">$8.044</td>
+<td style="text-align: right;">$10.397</td>
+<td style="text-align: right;">$11.979</td>
+</tr>
+<tr>
+<td>Current fiscal P/E</td>
+<td style="text-align: right;">36.85×</td>
+<td style="text-align: right;">27×</td>
+<td style="text-align: right;">33×</td>
+<td style="text-align: right;">37×</td>
+</tr>
+<tr>
+<td>Price</td>
+<td style="text-align: right;">$337.33</td>
+<td style="text-align: right;">$217.20</td>
+<td style="text-align: right;">$343.11</td>
+<td style="text-align: right;">$443.22</td>
+</tr>
+<tr>
+<td>Price return</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">−35.6%</td>
+<td style="text-align: right;">+1.7%</td>
+<td style="text-align: right;">+31.4%</td>
+</tr>
+<tr>
+<td>With assumed cash</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">−35.3%</td>
+<td style="text-align: right;">+2.0%</td>
+<td style="text-align: right;">+31.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The entry estimate assumes sales up 9.0%, gross margin of 46.07% and operating expense close to four times the guided quarterly midpoint. Full-year Services growth of 10.3% assumes a recovery after December. The 1.84% decline in diluted shares is close to FY26's 1.90% reduction. Base FY28 shares fall another 1.87%. Buybacks affect only the share denominator. The return formula is (exit price + $1.08) / $337.33 − 1, assuming four payments at the most recently declared $0.27 with no tax or reinvestment. Future payouts remain discretionary. <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">FY26 shares</a> · <a href="https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/">Dividend declaration</a></p>
+<h2>3 · Explain the different prices</h2>
+<p>The multiple choices approximate September forward P/E observations of 26.72× in 2023, 32.97× in 2025 and 37.05× in 2026. September forward earnings and December current-year earnings cover different periods. These observations anchor judgments, with no implied probabilities or guaranteed valuation floor. <a href="https://stockanalysis.com/stocks/aapl/financials/ratios/">Historical forward multiples</a></p>
+<ul>
+<li><strong>Bear.</strong> A 6.2% fall in product sales from FY27, 2.9% Services growth, sticky component costs and weaker fee economics pull gross margin to 44.9%. Research commitments keep costs rising even as revenue falls. Assume a return to the 2023 valuation range. <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">Risks to component prices and App Store commissions</a></li>
+<li><strong>Base.</strong> Product sales rise 7.3% and Services 11.0%. Product gross margin recovers to roughly the FY24–25 range as pricing catches up with costs. Gross margin reaches 47.2%. At a multiple near September 2025 the calculation is [(414 × 0.37 + 151 × 0.75 − 90 + 1.2) × 0.83 / 14.18] × 33 = <strong>$343.11</strong>. <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">Margin history</a></li>
+<li><strong>Bull.</strong> Product growth of 14.5% requires strong replacement demand and available supply. Services rises 16.2%, faster than FY26. Product margin regains 39.3% without tariff windfalls, requiring substantial input relief or better sales mix. The 37× case retains the premium despite higher R&amp;D. <a href="https://stockanalysis.com/stocks/aapl/transcripts/702819-q4-2026/">Management discussion of pricing and supply</a></li>
+</ul>
+<h2>4 · Try to break the base case</h2>
+<p>At 33× each one-point change in product gross margin moves the price by <strong>$8.00</strong> (414 × 0.01 × 0.83 / 14.18 × 33). Each Services margin point moves it by $2.92. A product margin of <strong>36.28%</strong> preserves the starting share price with other base inputs unchanged. Holding the FY27 estimate of 35.7% instead produces about <strong>$332.71</strong>. The small forecast upside depends on real cost recovery. <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">Operating inputs</a></p>
+<p>The analyst mean requires 33.69× base EPS. A 10% return requires $369.98 per share after allowing for the dividend. At 33× that requires a <strong>40.36% product margin</strong>, above FY26's 39.3%, holding the rest fixed. At a flat 36.85× entry valuation the same base earnings would clear that hurdle easily. Watch management's product-margin disclosures against the 36.28% price threshold, Services growth against the 11.0% base and net share reductions against 1.87%. Those are annual tests. Seasonality limits what can be inferred from a single quarter. <a href="https://stockanalysis.com/stocks/aapl/forecast/">Analyst reference</a> · <a href="https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm">Apple financial statements</a></p></article><footer>Archived quantitative research · Split-adjusted USD prices · No portfolio positions or recommendations.<br><a href="index.html">Overview</a> · <a href="methods.html">Derivations</a> · <a href="README.md">Data dictionary</a></footer></main></body></html>

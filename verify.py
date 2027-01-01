@@ -1,0 +1,94 @@
+"""Run with Python 3.10+ from a checkout. Uses only the published files."""
+from pathlib import Path
+from collections import defaultdict
+from statistics import mean,median
+from math import exp,expm1,isclose,log
+from html.parser import HTMLParser
+import csv,re
+
+ROOT=Path(__file__).resolve().parent
+T=set("AAPL AMZN GOOGL META MSFT NVDA TSLA".split())
+def rows(name):
+    with (ROOT/name).open(encoding='utf-8-sig',newline='') as f:
+        return list(csv.DictReader(f))
+def near(x,y):
+    assert isclose(float(x),float(y),rel_tol=1e-8,abs_tol=3e-7),(x,y)
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids=set()
+        self.links=[]
+    def handle_starttag(self,tag,attributes):
+        a=dict(attributes)
+        if 'id' in a:self.ids.add(a['id'])
+        if tag=='a':self.links.append(a['href'])
+pages={}
+for f in ROOT.glob('*.html'):
+    d=Links()
+    d.feed(f.read_text(encoding='utf-8'))
+    pages[f.name]=d
+for k,d in pages.items():
+    for url in d.links:
+        if url.startswith(('https://','http://')):continue
+        f,_,anchor=url.partition('#')
+        assert (ROOT/(f or k)).is_file(),(k,url)
+        if anchor:assert anchor in pages[f or k].ids,(k,url)
+readme=(ROOT/'README.md').read_text(encoding='utf-8')
+assert set(pages)==set(re.findall(r'https://az9713\.github\.io/riemannian-equity-dynamics/([\w-]+\.html)',readme))
+for f in ROOT.glob('*.csv'):
+    x=rows(f.name)
+    if 'ticker' in x[0]:
+        assert set(v['ticker'] for v in x)-{'Pooled'}==T,f
+matches=defaultdict(list)
+for m in rows('matches.csv'):
+    assert m['known']<=m['origin']
+    matches[m['ticker'],m['year']].append(m)
+for group in matches.values():
+    months=sorted(12*int(m['match'][:4])+int(m['match'][5:7]) for m in group)
+    assert len(months)==3 and min(b-a for a,b in zip(months,months[1:]))>=12
+def prediction(t,y):return median(float(v['logReturn']) for v in matches[t,y])
+prices=rows('price-tests.csv')
+hist={(v['ticker'],v['year']):v for v in rows('historical-tests.csv')}
+assert len(prices)==35 and len(matches)==42
+for x in prices:
+    key=x['ticker'],x['year']
+    near(prediction(*key),x['analog'])
+    near(expm1(float(x['analog'])),hist[key]['estimate'])
+    near(expm1(float(x['truth'])),hist[key]['actual'])
+    near(.25*float(x['analog'])+.75*float(x['market']),x['regularized'])
+for f in rows('forecasts.csv'):
+    near(float(f['flatPrice'])*exp(prediction(f['ticker'],'2027')),f['originalAnalogPrice'])
+risk=rows('risk-tests.csv')
+for row in rows('results.csv'):
+    t=row['ticker']
+    q=[x for x in prices if t=='Pooled' or x['ticker']==t]
+    assert len(q)==int(row['n'])
+    flat=mean(abs(float(x['truth'])) for x in q)
+    near(flat,row['flatMAE'])
+    for k,dest in [('analog','analogMAE'),('market','marketMAE'),('regularized','blendMAE')]:
+        near(mean(abs(float(x['truth'])-float(x[k])) for x in q),row[dest])
+    near(1-float(row['analogMAE'])/flat,row['skill'])
+    for method in ['Arithmetic','Geodesic']:
+        errors=[float(x['error']) for x in risk if x['method']==method and (t=='Pooled' or x['ticker']==t)]
+        assert len(errors)==len(q)
+        near(mean(errors),row[method.lower()])
+    near(1-float(row['geodesic'])/float(row['arithmetic']),row['riskSkill'])
+scenarios={(x['ticker'],x['case']):x for x in rows('scenarios.csv')}
+assert len(scenarios)==21
+for x in scenarios.values():
+    near(float(x['e1'])*float(x['m1']),x['target'])
+    near((float(x['target'])+float(x['dividend']))/float(x['start'])-1,x['total'])
+days=defaultdict(set)
+for x in rows('paths.csv'):
+    k=x['ticker'],x['case']
+    s=scenarios[k]
+    day=int(x['day'])
+    days[k].add(day)
+    u=day/365
+    near(exp((1-u)*log(float(s['start']))+u*log(float(s['target']))),x['price'])
+    near(float(x['eps'])*float(x['pe']),x['price'])
+    assert float(x['varStock'])*float(x['varSPY'])>float(x['cov'])**2
+    assert float(x['p10'])<=float(x['price'])<=float(x['p90'])
+assert all(days[k]==set(range(366)) for k in scenarios)
+print(f"Verified {len(pages)} pages, 35 stock-years, 42 match sets and 7,686 path observations.")
+

@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Magnificent Seven · Magnificent Seven</title><style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10161e;--panel:#151f2a;--fg:#e2e9f0;--muted:#adbecd;--accent:#76dec9;--alt:#ffc074;--rule:#344353;--nav:265px}
+html{scroll-padding-top:18px;background:var(--bg);color:var(--fg)}
+body{margin:0;font:18px/1.62 Cambria,Georgia,serif}
+aside,header,.head,h2,h3,table,.tag,figcaption{font-family:"Segoe UI",Arial,sans-serif}
+aside{position:fixed;inset:0 auto 0 0;overflow:auto;width:var(--nav);padding:29px 14px;background:var(--panel);border-right:1px solid var(--rule);font-size:14px}
+aside a{display:block;padding:5px 10px;color:var(--fg);text-decoration:none}
+aside a span{display:inline-block;width:28px;color:var(--accent);font:12px Consolas,monospace}
+aside p{color:var(--muted);margin:0 10px 18px;font-size:13px}
+aside p:last-child{border-top:1px solid var(--rule);margin:15px 0 0;padding-top:10px}
+aside .brand{font:600 23px Cambria,serif;padding-bottom:1px}
+aside a:hover,aside a:focus{background:var(--rule)}
+main{margin-left:var(--nav);padding:0 5% 7em}
+article,header{max-width:820px;margin:0 auto;padding:2.3em 0;border-bottom:1px solid var(--rule)}
+header{font-size:15px;color:var(--muted);padding-top:3em}
+header p{font:1.46em/1.45 Cambria,serif;max-width:35em;margin:0 0 1em}
+.head{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);display:flex;gap:.4em;justify-content:space-between;flex-wrap:wrap}
+.head span+span{color:var(--muted)}
+h1{font:normal clamp(2.4em,5vw,4.8em)/1.08 Cambria,serif;letter-spacing:-.025em;color:var(--fg);margin:.23em 0}
+h2{margin:.45em 0 .72em;line-height:1.18;font-size:1.75em;letter-spacing:-.025em}
+h3{font-size:1.06em;color:var(--accent);line-height:1.32;margin:1.4em 0 .34em}
+p{margin:.65em 0}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--alt)}
+blockquote{margin:1em 0;padding:.1em 1em;background:var(--panel);border-left:3px solid var(--alt)}
+blockquote strong{color:var(--alt)}
+.equation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel);padding:10px 14px;margin:.5em 0;border-radius:4px}
+.mathsc,.tablewrap{overflow-x:auto}
+.mathsc{padding:.35em 0}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.09em;min-width:max-content;margin:auto}
+.tag{font-size:.78em;text-decoration:none;color:var(--muted);white-space:nowrap}
+.equation:target{outline:1px solid var(--accent)}
+.tablewrap{margin:1em 0}
+table{border-collapse:collapse;width:100%;font-size:.8em;font-variant-numeric:tabular-nums;line-height:1.36}
+th,td{border-bottom:1px solid var(--rule);padding:.6em .55em;white-space:nowrap;text-align:right}
+th{font-weight:600;background:var(--panel);color:var(--accent)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+figure{margin:.85em 0}
+svg{display:block;width:100%}
+figcaption{font-size:.78em;line-height:1.4;color:var(--muted)}
+li{padding-left:.15em;margin:.4em 0}
+@media screen and (max-width:980px){aside{display:none}main{margin:0}body{font-size:17px}.head span+span{display:none}h2{font-size:1.5em}}
+@page{size:A4;margin:16mm}
+@media print{
+:root{color-scheme:light;--bg:white;--fg:#142131;--muted:#435469;--panel:#f3f6f8;--rule:#cad6df;--accent:#006d67;--alt:#9c4800}
+body{font-size:10.8pt;line-height:1.4}
+aside,header{display:none}main,article{margin:0;padding:0;border:0;max-width:none}
+article+article{break-before:page}
+.head{font-size:.76em;border-bottom:1px solid var(--rule);padding-bottom:.7em}
+h2{font-size:1.75em;margin:.52em 0 .66em}
+h3{margin:1em 0 .38em}p{margin:.57em 0}
+blockquote{margin:.8em 0}
+a{text-decoration:none}
+.equation{padding:.32em .65em;margin:.3em 0}
+.mathsc,.tablewrap{overflow:visible}
+.mathsc{padding:.22em 0}
+.tablewrap{margin:.8em 0}
+table{font-size:.84em}th,td{padding:.37em .5em}
+article>:last-child{margin-bottom:0}
+}
+
+main{margin:auto;max-width:1080px;padding:0 5% 4em}
+article,header{max-width:100%;padding:1.8em 0}header{padding-top:2.4em}
+header h1{font-size:clamp(2.5em,5.2vw,4.2em)}header p{max-width:38em}
+h2{font-size:1.54em}nav{display:flex;gap:.65em 1.1em;flex-wrap:wrap;font:600 14px "Segoe UI",sans-serif}nav a{text-decoration:none}
+td{font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:none}
+.total td{font-weight:700;background:var(--panel)}
+.pos{color:var(--accent)}.neg{color:var(--alt)}figure{background:var(--panel);padding:1em}
+small,figcaption,footer{font:14px/1.5 "Segoe UI",sans-serif;color:var(--muted)}
+footer{padding:1.2em 0}svg{max-width:810px;margin:auto}
+.note{overflow-wrap:anywhere}.note td,.note th{white-space:normal;min-width:90px}.note h2{margin-top:1.65em}
+@media print{header{display:block}article+article{break-before:auto}nav,footer{display:none}table{font-size:.73em}figure,.tablewrap{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head><body><main><header><nav><a href="index.html">Overview</a><a href="AAPL.html">AAPL</a><a href="AMZN.html">AMZN</a><a href="GOOGL.html">GOOGL</a><a href="META.html">META</a><a href="MSFT.html">MSFT</a><a href="NVDA.html">NVDA</a><a href="TSLA.html">TSLA</a><a href="methods.html">Mathematics</a></nav><br><div class="head">Annual equity forecasts &nbsp; / &nbsp; 31 Dec 2026 snapshot</div><h1>The Magnificent Seven</h1><p>Across 35 one-year forecasts, matching similar risk states raised price error by 11.62% versus an unchanged price. Geodesic blending lowered covariance error by 1.76% versus arithmetic blending.</p></header><article id="price-test"><div class="head">price test</div><h2>Two of seven beat an unchanged price</h2><p>At each December close the rule located three similar historical stock–SPY covariance matrices and took the median subsequent one-year log price return. The matches were spaced by at least twelve months and their outcomes were known at the forecast date. The comparison covers five annual outcomes per company, 2022–2026.</p><div class="tablewrap"><table><thead><tr><th>Stock</th><th>Flat MAE</th><th>Match MAE</th><th>Skill vs flat</th><th>Closer</th><th>Sign correct</th><th>SPY median MAE</th></tr></thead><tbody><tr><td><a href="AAPL.html">AAPL</a></td><td>0.25329</td><td>0.28583</td><td><span class="neg">−12.85%</span></td><td>3/5</td><td>4/5</td><td>0.19603</td></tr><tr><td><a href="AMZN.html">AMZN</a></td><td>0.37063</td><td>0.39927</td><td><span class="neg">−7.73%</span></td><td>2/5</td><td>4/5</td><td>0.32592</td></tr><tr><td><a href="GOOGL.html">GOOGL</a></td><td>0.37380</td><td>0.39854</td><td><span class="neg">−6.62%</span></td><td>3/5</td><td>3/5</td><td>0.34987</td></tr><tr><td><a href="META.html">META</a></td><td>0.55861</td><td>0.57255</td><td><span class="neg">−2.49%</span></td><td>2/5</td><td>3/5</td><td>0.51202</td></tr><tr><td><a href="MSFT.html">MSFT</a></td><td>0.21910</td><td>0.16463</td><td><span class="pos">+24.86%</span></td><td>3/5</td><td>3/5</td><td>0.19897</td></tr><tr><td><a href="NVDA.html">NVDA</a></td><td>0.71402</td><td>1.04306</td><td><span class="neg">−46.08%</span></td><td>1/5</td><td>1/5</td><td>0.69010</td></tr><tr><td><a href="TSLA.html">TSLA</a></td><td>0.49764</td><td>0.47021</td><td><span class="pos">+5.51%</span></td><td>2/5</td><td>2/5</td><td>0.48123</td></tr><tr class="total"><td>Pooled</td><td>0.42673</td><td>0.47630</td><td><span class="neg">−11.62%</span></td><td>16/35</td><td>20/35</td><td>0.39345</td></tr></tbody></table></div><p>MAE averages absolute errors in log returns. Positive skill means lower error than an unchanged price. Microsoft and Tesla were the only winners. Removing each company’s single most favorable year erased both advantages. Simply predicting a rise got 24 of 35 signs right, compared with 20 for historical matching.</p><p>The expanding median of completed SPY calendar-year log returns since 1994 scored 0.39345. Blending 25% of the matched forecast with 75% of this market baseline scored 0.41107. These retrospective comparisons involve only five common calendar years and a selected set of surviving firms. They cannot establish general predictive skill.</p><nav><a href="price-tests.csv">35 forecast tests</a><a href="results.csv">Scoreboard</a><a href="methods.html#s13">Matching rule</a></nav></article><article id="risk-test"><div class="head">risk test</div><h2>A small gain in covariance accuracy</h2><div class="tablewrap"><table><thead><tr><th>Estimator</th><th>Matrix distance</th><th>Volatility MAE (points)</th></tr></thead><tbody><tr><td>Recent</td><td>1.11349</td><td>13.975</td></tr><tr><td>Long run</td><td>1.06746</td><td>13.007</td></tr><tr><td>Arithmetic</td><td>1.04436</td><td>12.981</td></tr><tr><td>Geodesic</td><td>1.02597</td><td>12.598</td></tr></tbody></table></div><p>Each forecast estimates covariance over the final 63 trading sessions of the following year. The 63-session and 756-session inputs are blended with 75% weight on the longer window. Geodesic blending lowered average affine-invariant matrix distance by 1.76% versus arithmetic blending and won 21 of 35 paired comparisons. It also had the smallest average absolute error in annualized stock volatility, expressed in percentage points.</p><nav><a href="risk-tests.csv">Risk errors</a><a href="methods.html#s05">Covariance geodesic</a></nav></article><article id="scenarios"><div class="head">scenarios</div><h2>Seven conditional valuations for 31 December 2027</h2><p>Financial assumptions set each bear, base and bull price. The matched forecast instead uses historical covariance neighbours. The tests above evaluated that matching rule. They do not validate the discretionary valuations. Click a ticker to inspect its calculation, matches and paths.</p><div class="tablewrap"><table><thead><tr><th>Stock</th><th>Start</th><th>Bear</th><th>Base</th><th>Bull</th><th>Base price change</th><th>Matched forecast</th></tr></thead><tbody><tr><td><a href="AAPL.html">AAPL</a></td><td>$337.33</td><td>$217.20</td><td>$343.11</td><td>$443.22</td><td>+1.71%</td><td>$487.52</td></tr><tr><td><a href="AMZN.html">AMZN</a></td><td>$270.02</td><td>$153.10</td><td>$292.08</td><td>$413.19</td><td>+8.17%</td><td>$423.32</td></tr><tr><td><a href="GOOGL.html">GOOGL</a></td><td>$281.25</td><td>$173.70</td><td>$301.28</td><td>$420.57</td><td>+7.12%</td><td>$354.25</td></tr><tr><td><a href="META.html">META</a></td><td>$703.13</td><td>$457.59</td><td>$780.16</td><td>$1,118.21</td><td>+10.96%</td><td>$891.34</td></tr><tr><td><a href="MSFT.html">MSFT</a></td><td>$457.31</td><td>$328.20</td><td>$511.32</td><td>$717.62</td><td>+11.81%</td><td>$340.28</td></tr><tr><td><a href="NVDA.html">NVDA</a></td><td>$134.85</td><td>$71.23</td><td>$154.44</td><td>$281.43</td><td>+14.53%</td><td>$75.33</td></tr><tr><td><a href="TSLA.html">TSLA</a></td><td>$389.99</td><td>$69.08</td><td>$271.46</td><td>$522.76</td><td>−30.39%</td><td>$365.18</td></tr></tbody></table></div><p>All prices are in US dollars per opening share, before dividends. Prices and inputs come from a fixed research snapshot. The 2027 outcomes remain unscored.</p><nav><a href="scenarios.csv">21 valuations</a><a href="forecasts.csv">Forecasts</a><a href="paths.csv">Daily paths</a><a href="matches.csv">Historical matches</a></nav></article><footer>Archived quantitative research · Split-adjusted USD prices · No portfolio positions or recommendations.<br><a href="index.html">Overview</a> · <a href="methods.html">Derivations</a> · <a href="README.md">Data dictionary</a></footer></main></body></html>
