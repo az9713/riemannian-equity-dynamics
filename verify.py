@@ -4,13 +4,22 @@ from collections import defaultdict
 from statistics import mean,median
 from math import exp,expm1,isclose,log
 from html.parser import HTMLParser
-import csv,re
+import csv,json,re
 
 ROOT=Path(__file__).resolve().parent
 DATA=ROOT/'data'
 T=set("AAPL AMZN GOOGL META MSFT NVDA TSLA".split())
+tables={f.name:f for f in DATA.glob('*/*.csv')}
+assert len(tables)==len(list(DATA.rglob('*.csv')))==56, 'Missing, misplaced or duplicate table'
+folders=json.loads((ROOT/'research-map.html').read_text(encoding='utf-8').split('const folders=')[1].split(';')[0])
+assert len(set(folders))==7
+for base in (DATA, ROOT/'scripts'):
+    assert {d.name for d in base.iterdir() if d.is_dir() and not d.name.startswith('_')}==set(folders)|{'shared-final'}
+routes=json.loads((ROOT/'404.html').read_text(encoding='utf-8').split('const routes = ')[1].split(';')[0])
+assert routes=={f'{p.parent.parent.name}/{p.name}':p.relative_to(ROOT).as_posix()
+                for p in [*tables.values(), *(ROOT/'scripts').glob('*/*.py')]}
 def rows(name):
-    with (DATA/name).open(encoding='utf-8-sig',newline='') as f:
+    with tables[name].open(encoding='utf-8-sig',newline='') as f:
         return list(csv.DictReader(f))
 def near(x,y):
     assert isclose(float(x),float(y),rel_tol=1e-8,abs_tol=3e-7),(x,y)
@@ -39,18 +48,19 @@ for k,d in pages.items():
         if anchor:assert anchor in pages[key].ids,(k,url)
 readme=(ROOT/'README.md').read_text(encoding='utf-8')
 assert set(pages)==set(re.findall(r'https://az9713\.github\.io/riemannian-equity-dynamics/([\w/-]+\.html)',readme))
-for doc in [ROOT/'README.md', *(ROOT/'docs').glob('*.md')]:
+guides=[ROOT/'README.md', *(ROOT/'docs').glob('*.md'), *(ROOT/'scripts').glob('*/README.md')]
+for doc in guides:
     for url in re.findall(r'\]\(([^)]+)\)',doc.read_text(encoding='utf-8')):
         if url.startswith(('https://','http://')):continue
         path,_,anchor=url.partition('#')
         target=(doc.parent/path).resolve()
         assert target.exists(),(doc,url)
         if anchor:assert anchor in pages[target.relative_to(ROOT).as_posix()].ids,(doc,url)
-for doc in [*(ROOT/k for k in pages), ROOT/'README.md', *(ROOT/'docs').glob('*.md')]:
+for doc in [*(ROOT/k for k in pages), *guides, *(ROOT/'scripts').glob('*/*.py')]:
     content=doc.read_text(encoding='utf-8')
     for command in re.findall(r'python ([\w/-]+\.py)\b',content):
         assert (ROOT/command).is_file(),(doc,command)
-for f in DATA.glob('*.csv'):
+for f in tables.values():
     x=rows(f.name)
     if 'ticker' in x[0]:
         assert set(v['ticker'] for v in x)-{'Pooled'}==T,f

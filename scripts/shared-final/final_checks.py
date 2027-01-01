@@ -3,11 +3,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-root = Path(__file__).resolve().parents[1] / 'data'
+root = Path(__file__).resolve().parents[2] / 'data'
 
 
 def read(k):
-    return pd.read_csv(root / f"final-{k}.csv")
+    return pd.read_csv(root / ("07-generalization" if k == "universes" else "shared-final") / f"final-{k}.csv")
 
 
 d = read("ledger")

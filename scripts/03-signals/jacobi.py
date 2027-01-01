@@ -1,12 +1,12 @@
-"""Run python scripts/jacobi.py to replay published inputs, or add a daily CSV directory to rebuild."""
+"""Run python scripts/03-signals/jacobi.py to replay published inputs, or add a daily CSV directory to rebuild."""
 import csv
 import sys
 from pathlib import Path
 from statistics import mean
 from math import acosh, sqrt, sinh, log, log1p, isclose
 
-ROOT = Path(__file__).resolve().parents[1] / 'data'
-OUT = ROOT / 'jacobi-tests.csv'
+ROOT = Path(__file__).resolve().parents[2] / 'data'
+OUT = ROOT / '03-signals' / 'jacobi-tests.csv'
 H = ('stock', 'cross', 'market')
 
 
@@ -95,7 +95,7 @@ def replay(rows, history):
 
 
 if __name__ == '__main__':
-    hist = {(r['ticker'],int(r['year'])):r for r in read(ROOT/'historical-tests.csv')}
+    hist = {(r['ticker'],int(r['year'])):r for r in read(ROOT / '02-returns' / 'historical-tests.csv')}
     rebuild = len(sys.argv) == 2
     data = build(Path(sys.argv[1]), hist) if rebuild else read(OUT)
     assert len(data) == len(hist) == len({(r['ticker'], int(r['year'])) for r in data})

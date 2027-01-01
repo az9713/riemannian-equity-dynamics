@@ -1,15 +1,20 @@
-"""Run python scripts/final_batch.py to verify, or add --write to regenerate results."""
+"""Run python scripts/shared-final/final_batch.py to verify, or add --write to regenerate results."""
 
 import sys
 
 import numpy as np
 import pandas as pd
 from final_inputs import fields, groups, root, tri
+from pathlib import Path
+
+# Resolve sibling research modules even when launched outside the checkout.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '04-risk'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '05-regimes'))
 from risk_decade import geodesic, power, scores
 from transitions import predict
 
-data = pd.read_csv(root / "final-matrices.csv")
-sig = pd.read_csv(root / "final-signals.csv")
+data = pd.read_csv(root / 'shared-final' / "final-matrices.csv")
+sig = pd.read_csv(root / 'shared-final' / "final-signals.csv")
 dates = sig.month.tolist()
 assert dates == pd.period_range("2013-01", "2026-12", freq="M").astype(str).tolist()
 assert (sig.quote <= sig.origin).all() and (sig.origin.str[:7] < sig.month).all()
@@ -89,7 +94,7 @@ def spectrum(c):
 
 
 def signals():
-    previous = pd.read_csv(root / "transition-features.csv")
+    previous = pd.read_csv(root / '05-regimes' / "transition-features.csv")
     assert dates == previous.month.tolist()
     out = []
     for i, z in enumerate(mag):
@@ -474,7 +479,7 @@ if __name__ == "__main__":
         ("ledger", ledger),
         ("tests", tests),
     ]:
-        path = root / f"final-{key}.csv"
+        path = root / ("07-generalization" if key == "universes" else "shared-final") / f"final-{key}.csv"
         if "--write" in sys.argv:
             frame.to_csv(path, index=False, lineterminator="\n")
         pd.testing.assert_frame_equal(frame, pd.read_csv(path), atol=1e-7, rtol=1e-6)

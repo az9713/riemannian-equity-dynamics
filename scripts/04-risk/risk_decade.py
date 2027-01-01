@@ -1,10 +1,10 @@
-"""python scripts/risk_decade.py [--build DIRECTORY] [--write]. NumPy and pandas."""
+"""python scripts/04-risk/risk_decade.py [--build DIRECTORY] [--write]. NumPy and pandas."""
 import argparse
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
-root = Path(__file__).resolve().parents[1] / 'data'
+root = Path(__file__).resolve().parents[2] / 'data'
 names = 'AAPL AMZN GOOGL META MSFT NVDA TSLA SPY'.split()
 tri = np.triu_indices(8)
 fields = [names[i]+'_'+names[j] for i,j in zip(*tri)]
@@ -163,7 +163,7 @@ if __name__=='__main__':
     parser.add_argument('--build',type=Path)
     parser.add_argument('--write',action='store_true')
     args = parser.parse_args()
-    source = root/'risk-decade-inputs.csv'
+    source = root / '04-risk' / 'risk-decade-inputs.csv'
     if args.build:
         data = build(args.build)
         if args.write:
@@ -172,7 +172,7 @@ if __name__=='__main__':
     forecasts = replay(pd.read_csv(source))
     results = inference(forecasts)
     for name,frame in [('tests',forecasts),('results',results)]:
-        path = root/('risk-decade-'+name+'.csv')
+        path = root / '04-risk' / ('risk-decade-'+name+'.csv')
         if args.write:
             frame.to_csv(path,index=False,lineterminator='\n')
         pd.testing.assert_frame_equal(frame,pd.read_csv(path),atol=1e-10,rtol=1e-10)

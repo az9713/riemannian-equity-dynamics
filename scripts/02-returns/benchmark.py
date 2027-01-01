@@ -1,11 +1,15 @@
-"""python scripts/benchmark.py [--build DAILY_DIRECTORY] [--write]"""
+"""python scripts/02-returns/benchmark.py [--build DAILY_DIRECTORY] [--write]"""
 import argparse
 from pathlib import Path
 import numpy as np
 import pandas as pd
+import sys
+
+# Resolve sibling research modules even when launched outside the checkout.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '03-signals'))
 from decade import infer, nonoverlap, tickers
 
-root = Path(__file__).resolve().parents[1] / 'data'
+root = Path(__file__).resolve().parents[2] / 'data'
 
 
 def build(folder, dates):
@@ -115,8 +119,8 @@ if __name__=='__main__':
     parser.add_argument('--build',type=Path)
     parser.add_argument('--write',action='store_true')
     args = parser.parse_args()
-    panel = pd.read_csv(root/'decade-tests.csv')
-    source = root/'benchmark-inputs.csv'
+    panel = pd.read_csv(root / '03-signals' / 'decade-tests.csv')
+    source = root / '02-returns' / 'benchmark-inputs.csv'
     if args.build:
         hist = build(args.build,sorted(panel.entry.unique()))
         if args.write:
@@ -126,7 +130,7 @@ if __name__=='__main__':
     results = summarize(d)
     for name,frame in [('benchmark-tests',d),('benchmark-results',results),
                        ('market-tests',market_tests(d))]:
-        path = root/(name+'.csv')
+        path = root / '02-returns' / (name+'.csv')
         if args.write:
             frame.to_csv(path,index=False,lineterminator='\n')
         pd.testing.assert_frame_equal(frame,pd.read_csv(path),rtol=1e-10,atol=1e-10)

@@ -1,11 +1,11 @@
-"""Run python scripts/shrinkage.py to replay, or add --write to regenerate shrinkage-tests.csv."""
+"""Run python scripts/03-signals/shrinkage.py to replay, or add --write to regenerate shrinkage-tests.csv."""
 from pathlib import Path
 import sys
 import numpy as np
 import pandas as pd
 
-root = Path(__file__).resolve().parents[1] / 'data'
-raw = pd.read_csv(root/'revision-tests.csv')
+root = Path(__file__).resolve().parents[2] / 'data'
+raw = pd.read_csv(root / '02-returns' / 'revision-tests.csv')
 assert not raw.duplicated(['wave','ticker','lag','sessions']).any()
 assert len(raw)==378 and (raw.entry < raw.end).all()
 assert raw.groupby(['entry','sessions','lag']).size().eq(7).all()
@@ -85,7 +85,7 @@ if __name__=='__main__':
     assert fit([1,1],[.2,.8])[:2]==(.2,.8)
     assert fit([0,0],[1,2])[:2]==(0,1)
     panel = run()
-    path = root/'shrinkage-tests.csv'
+    path = root / '03-signals' / 'shrinkage-tests.csv'
     if '--write' in sys.argv:
         panel.to_csv(path,index=False,lineterminator='\n')
     pd.testing.assert_frame_equal(panel,pd.read_csv(path,keep_default_na=False),

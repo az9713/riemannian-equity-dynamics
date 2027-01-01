@@ -1,4 +1,4 @@
-"""python scripts/allocation.py [--build DIRECTORY] [--write]. Uses risk_decade.py."""
+"""python scripts/06-portfolios/allocation.py [--build DIRECTORY] [--write]. Uses risk_decade.py."""
 import argparse
 from itertools import combinations
 import json
@@ -6,11 +6,15 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 import numpy as np
 import pandas as pd
+import sys
+
+# Resolve sibling research modules even when launched outside the checkout.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '04-risk'))
 from risk_decade import root, names, controls, geodesic, tri, fields
 
 stocks = names[:7]
 models = ['geodesic',*controls,'equal']
-windows = pd.read_csv(root/'risk-decade-inputs.csv')
+windows = pd.read_csv(root / '04-risk' / 'risk-decade-inputs.csv')
 
 
 def build(folder):
@@ -170,7 +174,7 @@ if __name__=='__main__':
     parser.add_argument('--build',type=Path)
     parser.add_argument('--write',action='store_true')
     args = parser.parse_args()
-    path = root/'allocation-inputs.csv'
+    path = root / '06-portfolios' / 'allocation-inputs.csv'
     if args.build:
         inputs = build(args.build)
         if args.write:
@@ -183,7 +187,7 @@ if __name__=='__main__':
     np.testing.assert_allclose(tests.gain,np.r_[main.vol.values[1:]-main.vol.iloc[0],
                                                main.sharpe.iloc[0]-main.sharpe.values[1:]],atol=1e-12)
     for key,frame in [('ledger',ledger),('summary',summary),('tests',tests)]:
-        path = root/f'allocation-{key}.csv'
+        path = root / '06-portfolios' / f'allocation-{key}.csv'
         if args.write:
             frame.to_csv(path,index=False,lineterminator='\n')
         pd.testing.assert_frame_equal(frame,pd.read_csv(path),atol=1e-10,rtol=1e-10)

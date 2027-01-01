@@ -1,10 +1,10 @@
-"""Run python scripts/targeting.py to verify, or add --write to regenerate the three ledgers."""
+"""Run python scripts/06-portfolios/targeting.py to verify, or add --write to regenerate the three ledgers."""
 import sys
 import numpy as np
 import pandas as pd
 from allocation import root, stocks, models, windows, geodesic, fields, tri, inference
 
-data = pd.read_csv(root/'allocation-inputs.csv')
+data = pd.read_csv(root / '06-portfolios' / 'allocation-inputs.csv')
 assert len(data)==120 and data.month.is_unique
 assert data.origin.iloc[1:].tolist()==data.end.iloc[:-1].tolist()
 assert (data.rate_date<=data.origin).all() and (data.origin<data.trade).all()
@@ -90,7 +90,7 @@ def summarize(ledger):
 
 def test(ledger,summary):
     base = ledger.query('target==15')
-    previous = pd.read_csv(root/'allocation-ledger.csv')
+    previous = pd.read_csv(root / '06-portfolios' / 'allocation-ledger.csv')
     for bp in [0,10,25,50]:
         col = 'net_'+str(bp)
         np.testing.assert_allclose(base.query("model=='equal'")[col],
@@ -111,7 +111,7 @@ if __name__=='__main__':
     summary = summarize(ledger)
     tests = test(ledger,summary)
     for name,frame in [('ledger',ledger),('summary',summary),('tests',tests)]:
-        path = root/f'targeting-{name}.csv'
+        path = root / '06-portfolios' / f'targeting-{name}.csv'
         if '--write' in sys.argv:
             frame.to_csv(path,index=False,lineterminator='\n')
         pd.testing.assert_frame_equal(frame,pd.read_csv(path),atol=1e-10,rtol=1e-10)

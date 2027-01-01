@@ -1,4 +1,4 @@
-"""Optional raw-data rebuild: python scripts/final_inputs.py DIRECTORY."""
+"""Optional raw-data rebuild: python scripts/shared-final/final_inputs.py DIRECTORY."""
 
 import json
 import sys
@@ -11,7 +11,7 @@ from scipy.spatial.distance import pdist, squareform
 from scipy.special import digamma, polygamma
 from scipy.stats import norm, t
 
-root = Path(__file__).resolve().parents[1] / 'data'
+root = Path(__file__).resolve().parents[2] / 'data'
 groups = dict(
     mag="AAPL AMZN GOOGL META MSFT NVDA TSLA",
     sectors="XLB XLE XLF XLI XLK XLP XLU",
@@ -183,7 +183,7 @@ def build(folder):
     for name, rows in [("matrices", mats), ("signals", info)]:
         d = pd.DataFrame(rows)
         assert not d.isna().any().any()
-        d.to_csv(root / f"final-{name}.csv", index=False, lineterminator="\n")
+        d.to_csv(root / 'shared-final' / f"final-{name}.csv", index=False, lineterminator="\n")
 
 
 if __name__ == "__main__":

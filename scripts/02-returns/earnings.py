@@ -1,17 +1,17 @@
-"""Python 3 with numpy and pandas. Run python scripts/earnings.py from the repository root."""
+"""Python 3 with numpy and pandas. Run python scripts/02-returns/earnings.py from the repository root."""
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
-root = Path(__file__).resolve().parents[1] / 'data'
-data = pd.read_csv(root/'earnings-inputs.csv').merge(
-    pd.read_csv(root/'jacobi-tests.csv'),on=['ticker','year','origin'],validate='one_to_one')
+root = Path(__file__).resolve().parents[2] / 'data'
+data = pd.read_csv(root / '02-returns' / 'earnings-inputs.csv').merge(
+    pd.read_csv(root / '03-signals' / 'jacobi-tests.csv'),on=['ticker','year','origin'],validate='one_to_one')
 data = data.sort_values(['year','ticker']).reset_index(drop=True)
 assert data.groupby('year').size().to_dict() == dict.fromkeys(range(2017,2027),7)
 assert (data.release < data.origin).all() and (data.close > 0).all()
 assert (data.prior_release < data.release).all()
 np.testing.assert_allclose(np.log(data.end_close / data.close),data.truth,atol=1e-8)
-market = pd.read_csv(root/'market-annual.csv',index_col='year').log_return
+market = pd.read_csv(root / '02-returns' / 'market-annual.csv',index_col='year').log_return
 truth = data.truth.to_numpy()
 years = data.year.to_numpy()
 relative = (data.truth-data.groupby('year').truth.transform('mean')).to_numpy()
@@ -55,7 +55,7 @@ for y in range(2020,2027):
         assert abs(pred.mean()-base)<1e-12
     out.append(frame)
 scores = pd.concat(out,ignore_index=True)
-path = root/'earnings-tests.csv'
+path = root / '02-returns' / 'earnings-tests.csv'
 if __name__ == '__main__':
     import sys
     if '--write' in sys.argv:

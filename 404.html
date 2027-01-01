@@ -9,11 +9,93 @@
 <script>
 // Preserve old GitHub Pages bookmarks and section links after the directory move.
 const base = '/riemannian-equity-dynamics/';
-const name = location.pathname.slice(base.length);
-if (location.pathname.startsWith(base) && /^[\w-]+\.(html|csv|py|md)$/.test(name)) {
-  const folder = {html:'companies', csv:'data', py:'scripts', md:'docs'}[name.split('.')[1]];
-  if (folder !== 'companies' || /^(AAPL|AMZN|GOOGL|META|MSFT|NVDA|TSLA)(-research|-valuation)?\.html$/.test(name))
-    location.replace(base + folder + '/' + name + location.search + location.hash);
+const oldPath = location.pathname.slice(base.length);
+const routes = {
+  "data/allocation-inputs.csv": "data/06-portfolios/allocation-inputs.csv",
+  "data/allocation-ledger.csv": "data/06-portfolios/allocation-ledger.csv",
+  "data/allocation-summary.csv": "data/06-portfolios/allocation-summary.csv",
+  "data/allocation-tests.csv": "data/06-portfolios/allocation-tests.csv",
+  "data/bayes-tests.csv": "data/03-signals/bayes-tests.csv",
+  "data/benchmark-inputs.csv": "data/02-returns/benchmark-inputs.csv",
+  "data/benchmark-results.csv": "data/02-returns/benchmark-results.csv",
+  "data/benchmark-tests.csv": "data/02-returns/benchmark-tests.csv",
+  "data/calibration-tests.csv": "data/03-signals/calibration-tests.csv",
+  "data/consensus-inputs.csv": "data/02-returns/consensus-inputs.csv",
+  "data/consensus-tests.csv": "data/02-returns/consensus-tests.csv",
+  "data/decade-inference.csv": "data/03-signals/decade-inference.csv",
+  "data/decade-inputs.csv": "data/03-signals/decade-inputs.csv",
+  "data/decade-tests.csv": "data/03-signals/decade-tests.csv",
+  "data/earlier-inputs.csv": "data/03-signals/earlier-inputs.csv",
+  "data/earlier-revisions.csv": "data/03-signals/earlier-revisions.csv",
+  "data/earnings-inputs.csv": "data/02-returns/earnings-inputs.csv",
+  "data/earnings-tests.csv": "data/02-returns/earnings-tests.csv",
+  "data/final-features.csv": "data/shared-final/final-features.csv",
+  "data/final-ledger.csv": "data/shared-final/final-ledger.csv",
+  "data/final-matrices.csv": "data/shared-final/final-matrices.csv",
+  "data/final-signals.csv": "data/shared-final/final-signals.csv",
+  "data/final-tests.csv": "data/shared-final/final-tests.csv",
+  "data/final-universes.csv": "data/07-generalization/final-universes.csv",
+  "data/forecasts.csv": "data/02-returns/forecasts.csv",
+  "data/geometry.csv": "data/01-geometry/geometry.csv",
+  "data/historical-tests.csv": "data/02-returns/historical-tests.csv",
+  "data/jacobi-tests.csv": "data/03-signals/jacobi-tests.csv",
+  "data/market-annual.csv": "data/02-returns/market-annual.csv",
+  "data/market-tests.csv": "data/02-returns/market-tests.csv",
+  "data/matches.csv": "data/02-returns/matches.csv",
+  "data/optimal-matches.csv": "data/02-returns/optimal-matches.csv",
+  "data/paths.csv": "data/02-returns/paths.csv",
+  "data/price-tests.csv": "data/02-returns/price-tests.csv",
+  "data/profiles.csv": "data/01-geometry/profiles.csv",
+  "data/quarter-tests.csv": "data/03-signals/quarter-tests.csv",
+  "data/results.csv": "data/02-returns/results.csv",
+  "data/revision-inputs.csv": "data/02-returns/revision-inputs.csv",
+  "data/revision-sources.csv": "data/02-returns/revision-sources.csv",
+  "data/revision-tests.csv": "data/02-returns/revision-tests.csv",
+  "data/risk-decade-inputs.csv": "data/04-risk/risk-decade-inputs.csv",
+  "data/risk-decade-results.csv": "data/04-risk/risk-decade-results.csv",
+  "data/risk-decade-tests.csv": "data/04-risk/risk-decade-tests.csv",
+  "data/risk-tests.csv": "data/04-risk/risk-tests.csv",
+  "data/scenarios.csv": "data/02-returns/scenarios.csv",
+  "data/shrinkage-tests.csv": "data/03-signals/shrinkage-tests.csv",
+  "data/sources.csv": "data/02-returns/sources.csv",
+  "data/stress-tests.csv": "data/02-returns/stress-tests.csv",
+  "data/targeting-ledger.csv": "data/06-portfolios/targeting-ledger.csv",
+  "data/targeting-summary.csv": "data/06-portfolios/targeting-summary.csv",
+  "data/targeting-tests.csv": "data/06-portfolios/targeting-tests.csv",
+  "data/transition-features.csv": "data/05-regimes/transition-features.csv",
+  "data/transition-forecasts.csv": "data/05-regimes/transition-forecasts.csv",
+  "data/transition-inputs.csv": "data/05-regimes/transition-inputs.csv",
+  "data/transition-tests.csv": "data/05-regimes/transition-tests.csv",
+  "data/yearly-errors.csv": "data/02-returns/yearly-errors.csv",
+  "scripts/allocation.py": "scripts/06-portfolios/allocation.py",
+  "scripts/bayes.py": "scripts/03-signals/bayes.py",
+  "scripts/benchmark.py": "scripts/02-returns/benchmark.py",
+  "scripts/calibration.py": "scripts/03-signals/calibration.py",
+  "scripts/consensus.py": "scripts/02-returns/consensus.py",
+  "scripts/consensus_inputs.py": "scripts/02-returns/consensus_inputs.py",
+  "scripts/decade.py": "scripts/03-signals/decade.py",
+  "scripts/earnings.py": "scripts/02-returns/earnings.py",
+  "scripts/earnings_inputs.py": "scripts/02-returns/earnings_inputs.py",
+  "scripts/final_batch.py": "scripts/shared-final/final_batch.py",
+  "scripts/final_checks.py": "scripts/shared-final/final_checks.py",
+  "scripts/final_inputs.py": "scripts/shared-final/final_inputs.py",
+  "scripts/jacobi.py": "scripts/03-signals/jacobi.py",
+  "scripts/quarter.py": "scripts/03-signals/quarter.py",
+  "scripts/revisions.py": "scripts/02-returns/revisions.py",
+  "scripts/risk_decade.py": "scripts/04-risk/risk_decade.py",
+  "scripts/shrinkage.py": "scripts/03-signals/shrinkage.py",
+  "scripts/targeting.py": "scripts/06-portfolios/targeting.py",
+  "scripts/transitions.py": "scripts/05-regimes/transitions.py"
+};
+if (location.pathname.startsWith(base)) {
+  const key = oldPath.includes('/') ? oldPath :
+    (oldPath.endsWith('.csv') ? 'data/' : 'scripts/') + oldPath;
+  let target = Object.hasOwn(routes, key) ? routes[key] : null;
+  if (/^(AAPL|AMZN|GOOGL|META|MSFT|NVDA|TSLA)(-research|-valuation)?\.html$/.test(oldPath))
+    target = 'companies/' + oldPath;
+  if (/^(DATA|FINAL-DATA|final-protocol)\.md$/.test(oldPath))
+    target = 'docs/' + oldPath;
+  if (target) location.replace(base + target + location.search + location.hash);
 }
 </script>
 </html>

@@ -1,4 +1,4 @@
-"""python scripts/decade.py [--build DAILY_DIR] [--write] or --analyst FILE.
+"""python scripts/03-signals/decade.py [--build DAILY_DIR] [--write] or --analyst FILE.
 Optional FILE is a separate, complete same-quarter consensus panel. See methods.html.
 """
 from pathlib import Path
@@ -6,9 +6,13 @@ import argparse
 import numpy as np
 import pandas as pd
 from bayes import decision
+import sys
+
+# Resolve sibling research modules even when launched outside the checkout.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '02-returns'))
 from revisions import market, tickers
 
-root = Path(__file__).resolve().parents[1] / 'data'
+root = Path(__file__).resolve().parents[2] / 'data'
 waves = pd.date_range('2016-01-01','2026-07-01',freq='QS').strftime('%Y-%m').tolist()
 
 
@@ -110,14 +114,14 @@ if __name__=='__main__':
         test = forecast(pd.read_csv(args.analyst),'analyst')
         print(pd.DataFrame([infer(test,k) for k in (2,3,4)]).to_string(index=False))
         raise SystemExit
-    source = root/'decade-inputs.csv'
+    source = root / '03-signals' / 'decade-inputs.csv'
     if args.build:
         data = build(args.build)
         if args.write:
             data.to_csv(source,index=False,lineterminator='\n')
         pd.testing.assert_frame_equal(data,pd.read_csv(source))
     panel = pd.read_csv(source)
-    direct = pd.read_csv(root/'quarter-tests.csv').query('lag==0 and sessions==63 and train_n>0')
+    direct = pd.read_csv(root / '03-signals' / 'quarter-tests.csv').query('lag==0 and sessions==63 and train_n>0')
     assert len(direct)==84
     # Enumerate all ordered six-block draws for the direct two-date check.
     gaps = direct.groupby('entry').gap.mean().to_numpy()
@@ -137,7 +141,7 @@ if __name__=='__main__':
                             for k in lengths])
     for name,frame in [('decade-tests',pd.concat([samples['seasonal'],samples['surprise']],ignore_index=True)),
                        ('decade-inference',results)]:
-        path = root/(name+'.csv')
+        path = root / '03-signals' / (name+'.csv')
         if args.write:
             frame.to_csv(path,index=False,lineterminator='\n')
         pd.testing.assert_frame_equal(frame,pd.read_csv(path),rtol=1e-10,atol=1e-10)

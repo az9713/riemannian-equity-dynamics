@@ -1,4 +1,4 @@
-"""Optional input reconstruction: python scripts/consensus_inputs.py snapshot.parquet DAILY_DIRECTORY
+"""Optional input reconstruction: python scripts/02-returns/consensus_inputs.py snapshot.parquet DAILY_DIRECTORY
 Use the pinned Yahoo Finance archive linked in methods.html and date,TICKER close files.
 """
 import hashlib
@@ -7,7 +7,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-root = Path(__file__).resolve().parents[1] / 'data'
+root = Path(__file__).resolve().parents[2] / 'data'
 src = Path(sys.argv[1])
 assert hashlib.sha256(src.read_bytes()).hexdigest() == 'db618215903d1fca379cb681ab9a88a3b1e923d571a799c06acf8a193654e9dd'
 tickers = 'AAPL AMZN GOOGL META MSFT NVDA TSLA'.split()
@@ -33,4 +33,4 @@ for t in tickers:
         row['date_'+str(h)] = prices.index[pos+h]
         row['close_'+str(h)] = prices[t].iloc[pos+h]
     rows.append(row)
-pd.DataFrame(rows).to_csv(root/'consensus-inputs.csv',index=False,lineterminator='\n')
+pd.DataFrame(rows).to_csv(root / '02-returns' / 'consensus-inputs.csv',index=False,lineterminator='\n')

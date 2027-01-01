@@ -1,4 +1,4 @@
-"""Expanding-window comparison. Run python scripts/calibration.py with NumPy and pandas.
+"""Expanding-window comparison. Run python scripts/03-signals/calibration.py with NumPy and pandas.
 Optional argument: path to SPY.csv with date and SPY split-adjusted close columns.
 """
 from pathlib import Path
@@ -6,9 +6,9 @@ import sys
 import numpy as np
 import pandas as pd
 
-root = Path(__file__).resolve().parents[1] / 'data'
-output = root / 'calibration-tests.csv'
-data = pd.read_csv(root/'jacobi-tests.csv').sort_values(['year','ticker']).reset_index(drop=True)
+root = Path(__file__).resolve().parents[2] / 'data'
+output = root / '03-signals' / 'calibration-tests.csv'
+data = pd.read_csv(root / '03-signals' / 'jacobi-tests.csv').sort_values(['year','ticker']).reset_index(drop=True)
 year = data.year.to_numpy()
 assert len(data) == 150 and not data.duplicated(['ticker','year']).any()
 assert (data.origin.str[:4].astype(int) == year-1).all()
@@ -19,13 +19,13 @@ if rebuild:
     closes = prices.groupby(prices.index.str[:4].astype(int)).last()
     assert list(closes.loc[1993:2025].index) == list(range(1993,2026))
     market = np.log(closes.loc[1993:2025]).diff().dropna()
-    market.rename('log_return').rename_axis('year').to_csv(root/'market-annual.csv',lineterminator='\n')
+    market.rename('log_return').rename_axis('year').to_csv(root / '02-returns' / 'market-annual.csv',lineterminator='\n')
 else:
     stored = pd.read_csv(output)
-    market = pd.read_csv(root/'market-annual.csv', index_col='year').log_return
+    market = pd.read_csv(root / '02-returns' / 'market-annual.csv', index_col='year').log_return
 assert list(market.index) == list(range(1994,2026))
 anchor = np.array([market.loc[1994:y-1].median() for y in year])
-check = pd.read_csv(root/'price-tests.csv').sort_values(['year','ticker'])
+check = pd.read_csv(root / '02-returns' / 'price-tests.csv').sort_values(['year','ticker'])
 np.testing.assert_allclose(anchor[year >= 2022],check.market,atol=1e-10)
 
 

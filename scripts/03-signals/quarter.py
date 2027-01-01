@@ -1,13 +1,16 @@
-"""Run python scripts/quarter.py to verify, or add --write to refresh quarter-tests.csv."""
+"""Run python scripts/03-signals/quarter.py to verify, or add --write to refresh quarter-tests.csv."""
 from pathlib import Path
 import sys
 import numpy as np
 import pandas as pd
+
+# Resolve sibling research modules even when launched outside the checkout.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '02-returns'))
 import revisions
 from bayes import decision, metrics
 
-root = Path(__file__).resolve().parents[1] / 'data'
-early = pd.read_csv(root/'earlier-revisions.csv')
+root = Path(__file__).resolve().parents[2] / 'data'
+early = pd.read_csv(root / '03-signals' / 'earlier-revisions.csv')
 assert len(early) == 28 and early.url.is_unique and (early.revision_pct > -100).all()
 if '--build' in sys.argv:
     # Optional cross-check using local daily files as described in revisions.py.
@@ -15,13 +18,15 @@ if '--build' in sys.argv:
     try:
         revisions.sources = early
         rebuilt = revisions.build(Path(sys.argv[sys.argv.index('--build')+1]))
-        pd.testing.assert_frame_equal(rebuilt, pd.read_csv(root/'earlier-inputs.csv'))
+        pd.testing.assert_frame_equal(rebuilt, pd.read_csv(root / '03-signals' / 'earlier-inputs.csv'))
     finally:
         revisions.sources = original
 
 
 def run():
-    data = pd.concat([pd.read_csv(root/f'{s}-inputs.csv') for s in ('earlier','revision')])
+    data = pd.concat([pd.read_csv(root / folder / filename) for folder, filename in [
+        ('03-signals', 'earlier-inputs.csv'), ('02-returns', 'revision-inputs.csv')
+    ]])
     panel = data.merge(pd.concat([early,revisions.sources]),on=['wave','ticker'],
                        validate='many_to_one',how='left')
     assert len(panel)==182 and (panel.published<panel.entry).all()
@@ -61,11 +66,11 @@ if __name__=='__main__':
     result = run()
     keys = ['lag','sessions','entry','ticker']
     assert len(result)==546 and not result.duplicated(keys).any()
-    old = pd.read_csv(root/'bayes-tests.csv')
+    old = pd.read_csv(root / '03-signals' / 'bayes-tests.csv')
     cols = ['truth','drift','x','quarter','half','direct']
     pd.testing.assert_frame_equal(result.query("entry>='2024'").set_index(keys)[cols].sort_index(),
                                   old.set_index(keys)[cols].sort_index(),atol=1e-12,rtol=1e-12)
-    path = root/'quarter-tests.csv'
+    path = root / '03-signals' / 'quarter-tests.csv'
     if '--write' in sys.argv:
         result.to_csv(path,index=False,lineterminator='\n')
     pd.testing.assert_frame_equal(result,pd.read_csv(path),atol=1e-10,rtol=1e-10)

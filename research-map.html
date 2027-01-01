@@ -87,6 +87,7 @@ topic.add(new Option(name,name));const sec=document.createElement('section');sec
 sec.innerHTML='<small>0'+(i+1)+' / '+name.toUpperCase()+'</small><h2>'+question+'</h2><div class="grid"></div>';main.append(sec);
 for(const [id,title,note,link] of items){const el=document.createElement('article');el.dataset.status=typeof id==='number'?'Final batch':id;
 el.innerHTML='<small>'+(typeof id==='number'?'FINAL BATCH · #'+id:id.toUpperCase())+'</small> <h3>'+title+'</h3><p>'+note+'</p>'+(link?'<a href="'+(link==='index'?'index.html':'methods.html#'+link)+'">Open study ↗</a>':'');sec.querySelector('.grid').append(el)}}
+const folders=["01-geometry", "02-returns", "03-signals", "04-risk", "05-regimes", "06-portfolios", "07-generalization"];
 const categories=[
 ["Representation and geometry","Differential geometry, information geometry and optimal transport","A mathematically elegant distance can perform poorly on a particular economic task. Inspect the five-dimensional state, the hyperbolic shape space and the sensitivity of neighboring geodesics."],
 ["Return prediction","Financial economics, econometrics and pattern recognition","Similar risk structures need not imply similar future returns. Expected returns and covariance describe different properties of the process."],
@@ -112,6 +113,8 @@ for(const [i,[name,question,items]] of groups.entries()){
  const sec=main.children[i];
  sec.querySelector('small').textContent=['I','II','III','IV','V','VI','VII'][i]+' / '+categories[i][0].toUpperCase();
  sec.querySelector('h2').insertAdjacentHTML('afterend','<p><b>'+categories[i][1]+'</b></p><p>'+categories[i][2]+'</p>');
+ const repo='https://github.com/az9713/riemannian-equity-dynamics/tree/main/';
+ sec.querySelector('.grid').insertAdjacentHTML('beforebegin','<p><a href="'+repo+'data/'+folders[i]+'/">Category data</a> · <a href="'+repo+'scripts/'+folders[i]+'/">Scripts and replay guide</a></p>');
  if(i===0)sec.querySelector('article').insertAdjacentHTML('beforeend','<p><a href="methods.html#hyperbolic-plane">Hyperbolic shape</a> · <a href="methods.html#curvature-derivation">Curvature</a> · <a href="methods.html#jacobi">Jacobi equation</a></p>');
 }
 for(const [i,[id,name,reason]] of order.entries()){

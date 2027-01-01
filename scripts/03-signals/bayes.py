@@ -1,11 +1,11 @@
-"""Run python scripts/bayes.py to replay, or add --write to regenerate bayes-tests.csv."""
+"""Run python scripts/03-signals/bayes.py to replay, or add --write to regenerate bayes-tests.csv."""
 from pathlib import Path
 import sys
 import numpy as np
 import pandas as pd
 
-root = Path(__file__).resolve().parents[1] / 'data'
-raw = pd.read_csv(root/'shrinkage-tests.csv')
+root = Path(__file__).resolve().parents[2] / 'data'
+raw = pd.read_csv(root / '03-signals' / 'shrinkage-tests.csv')
 assert len(raw)==378 and not raw.duplicated(['entry','ticker','lag','sessions']).any()
 assert (raw.entry < raw.end).all()
 np.testing.assert_allclose(raw.direct-raw.drift, raw.x, atol=1e-12)
@@ -76,7 +76,7 @@ def metrics(g,name):
 
 if __name__=='__main__':
     rows = run(raw)
-    path = root/'bayes-tests.csv'
+    path = root / '03-signals' / 'bayes-tests.csv'
     if '--write' in sys.argv:
         rows.to_csv(path,index=False,lineterminator='\n')
     pd.testing.assert_frame_equal(rows,pd.read_csv(path),atol=1e-10,rtol=1e-10)

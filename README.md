@@ -4,7 +4,7 @@
 
 The research map covers 27 studies of equity returns, risk, portfolio allocation and volatility regimes. The final ten experiments use monthly forecasts from January 2017 through December 2026.
 
-**[Final ten experiments and mathematical derivations](https://az9713.github.io/riemannian-equity-dynamics/methods.html#final-batch)** · [Results](data/final-tests.csv) · [Reproduction guide](docs/FINAL-DATA.md)
+**[Final ten experiments and mathematical derivations](https://az9713.github.io/riemannian-equity-dynamics/methods.html#final-batch)** · [Results](data/shared-final/final-tests.csv) · [Reproduction guide](docs/FINAL-DATA.md)
 
 Two gains survived adjustment across ten tests. Affine averaging reduced average absolute volatility error by 5.77% across three external fund baskets. An intrinsic covariance filter beat its log-coordinate counterpart, although a 63-day rolling estimate beat both. Neither result establishes higher investment returns. The fund baskets were selected retrospectively.
 
@@ -35,12 +35,27 @@ The four overview pages stay at the top level. Run the commands below from the r
 | Directory | Contents |
 | --- | --- |
 | [companies/](companies/) | Results, business research and valuation for each of the seven companies |
-| [data/](data/) | Published inputs, forecasts, monthly ledgers and statistical tests, grouped by filename prefix |
+| [data/](data/) | Published inputs, forecasts, monthly ledgers and statistical tests, organized by research question |
 | [scripts/](scripts/) | Python analyses, optional input builders and independent numerical checks |
 | [docs/](docs/) | [Original data dictionary](docs/DATA.md), [final protocol](docs/final-protocol.md) and [replay guide](docs/FINAL-DATA.md) |
 
+### Find an experiment
+
+Directory numbers follow the [interactive research map](https://az9713.github.io/riemannian-equity-dynamics/research-map.html). The final ten share one runner and ledger because the significance correction spans all ten tests. Each category guide links to its part of the analysis.
+
+| Map category | Data | Scripts and guide | Final experiment numbers |
+| --- | --- | --- | --- |
+| I · Representation and geometry | [Data](data/01-geometry/) | [Guide](scripts/01-geometry/) | 8 |
+| II · Return prediction | [Data](data/02-returns/) | [Guide](scripts/02-returns/) | — |
+| III · Signal extraction and statistical estimation | [Data](data/03-signals/) | [Guide](scripts/03-signals/) | 4 |
+| IV · Risk and probability distributions | [Data](data/04-risk/) | [Guide](scripts/04-risk/) | 2, 5, 7 |
+| V · Market regime transitions | [Data](data/05-regimes/) | [Guide](scripts/05-regimes/) | 1, 3, 6 |
+| VI · Portfolio optimization and economic value | [Data](data/06-portfolios/) | [Guide](scripts/06-portfolios/) | — |
+| VII · Machine learning and generalization | [Data](data/07-generalization/) | [Guide](scripts/07-generalization/) | 9, 10 |
+| Shared final batch | [Data](data/shared-final/) | [Guide](scripts/shared-final/) | 1–10 |
+
 ## Data and checks
 
-[Scoreboard](data/results.csv) · [Data dictionary](docs/DATA.md) · [Sources](data/sources.csv) · [Verification script](verify.py)
+[Scoreboard](data/02-returns/results.csv) · [Data dictionary](docs/DATA.md) · [Sources](data/02-returns/sources.csv) · [Verification script](verify.py)
 
 Run `python verify.py` from this directory with Python 3.10 or later. The checks use the standard library. The 2027 scenarios reflect assumptions as of 31 December 2026. Historical matching results do not validate those scenarios. All results are research estimates, with no investment recommendation implied.

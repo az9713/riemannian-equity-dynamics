@@ -1,8 +1,12 @@
-"""python scripts/transitions.py [--build DIRECTORY] [--write]. NumPy and pandas only."""
+"""python scripts/05-regimes/transitions.py [--build DIRECTORY] [--write]. NumPy and pandas only."""
 from pathlib import Path
 import argparse
 import numpy as np
 import pandas as pd
+import sys
+
+# Resolve sibling research modules even when launched outside the checkout.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '04-risk'))
 from risk_decade import root, names, fields, tri, power
 
 basket = np.ones(7)/7
@@ -63,7 +67,7 @@ def features(inp):
         assert np.linalg.eigvalsh(x).min()>0
         mats[r.month,r.kind] = x
     # Compare with all previously published monthly targets and 63-day inputs.
-    prior = pd.read_csv(root/'risk-decade-inputs.csv')
+    prior = pd.read_csv(root / '04-risk' / 'risk-decade-inputs.csv')
     for _,r in prior[prior.kind.isin(['recent','target'])].iterrows():
         k = r.month if r.kind=='target' else r.origin[:7]
         key = 'realized' if r.kind=='target' else 'recent'
@@ -164,7 +168,7 @@ if __name__=='__main__':
     parser.add_argument('--build',type=Path)
     parser.add_argument('--write',action='store_true')
     args = parser.parse_args()
-    source = root/'transition-inputs.csv'
+    source = root / '05-regimes' / 'transition-inputs.csv'
     if args.build:
         data = build(args.build)
         if args.write:
@@ -175,7 +179,7 @@ if __name__=='__main__':
                             ('market',[.10,.15,.20])] for s in grid],ignore_index=True)
     tests = evaluate(predictions)
     for key,frame in [('features',d),('forecasts',predictions),('tests',tests)]:
-        path = root/f'transition-{key}.csv'
+        path = root / '05-regimes' / f'transition-{key}.csv'
         if args.write:
             frame.to_csv(path,index=False,lineterminator='\n')
         pd.testing.assert_frame_equal(frame,pd.read_csv(path),atol=1e-10,rtol=1e-10)

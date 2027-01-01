@@ -4,11 +4,11 @@ import sys
 import numpy as np
 import pandas as pd
 
-root = Path(__file__).resolve().parents[1] / 'data'
-data = pd.read_csv(root/'consensus-inputs.csv')
+root = Path(__file__).resolve().parents[2] / 'data'
+data = pd.read_csv(root / '02-returns' / 'consensus-inputs.csv')
 assert data.ticker.tolist() == 'AAPL AMZN GOOGL META MSFT NVDA TSLA'.split()
 assert (data.entry=='2026-02-13').all() and (data.target>data.entry).all()
-market = pd.read_csv(root/'market-annual.csv',index_col='year').log_return.loc[1994:2025]
+market = pd.read_csv(root / '02-returns' / 'market-annual.csv',index_col='year').log_return.loc[1994:2025]
 assert len(market)==32
 a,b,c = (data[k].to_numpy() for k in ('stock','cross','market'))
 C = np.stack([a,b,b,c],axis=1).reshape(-1,2,2)
@@ -75,7 +75,7 @@ def report(g,model):
 
 
 if __name__=='__main__':
-    path = root/'consensus-tests.csv'
+    path = root / '02-returns' / 'consensus-tests.csv'
     if '--write' in sys.argv:
         scores.to_csv(path,index=False,lineterminator='\n')
     else:

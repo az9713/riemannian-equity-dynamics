@@ -1,4 +1,4 @@
-"""Run python scripts/revisions.py to verify the published panel. Optional --build DIRECTORY
+"""Run python scripts/02-returns/revisions.py to verify the published panel. Optional --build DIRECTORY
 reconstructs prices from date,TICKER split-adjusted close files and rewrites outputs.
 """
 from pathlib import Path
@@ -6,9 +6,9 @@ import sys
 import numpy as np
 import pandas as pd
 
-root = Path(__file__).resolve().parents[1] / 'data'
-sources = pd.read_csv(root/'revision-sources.csv')
-market = pd.read_csv(root/'market-annual.csv',index_col='year').log_return
+root = Path(__file__).resolve().parents[2] / 'data'
+sources = pd.read_csv(root / '02-returns' / 'revision-sources.csv')
+market = pd.read_csv(root / '02-returns' / 'market-annual.csv',index_col='year').log_return
 tickers = 'AAPL AMZN GOOGL META MSFT NVDA TSLA'.split()
 assert len(sources)==63 and sources.url.is_unique
 assert sources.groupby('wave').ticker.apply(list).apply(lambda x:x==tickers).all()
@@ -108,7 +108,7 @@ def report(g,name):
 
 
 if __name__=='__main__':
-    inp, out = root/'revision-inputs.csv', root/'revision-tests.csv'
+    inp, out = root / '02-returns' / 'revision-inputs.csv', root / '02-returns' / 'revision-tests.csv'
     if len(sys.argv)==3 and sys.argv[1]=='--build':
         build(Path(sys.argv[2])).to_csv(inp,index=False,lineterminator='\n')
         replay(pd.read_csv(inp)).to_csv(out,index=False,lineterminator='\n')

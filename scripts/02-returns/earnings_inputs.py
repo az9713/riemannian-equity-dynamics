@@ -1,5 +1,5 @@
 """Optional rebuild from daily price files and a local quarterly earnings export.
-Usage: python scripts/earnings_inputs.py DIRECTORY
+Usage: python scripts/02-returns/earnings_inputs.py DIRECTORY
 DIRECTORY contains TICKER.csv (date and split-adjusted close labeled by ticker)
 and eps_history.csv (ticker,date,quarter,estimate,actual). Dates are ISO calendar
 dates. Use announcement date for date, fiscal end for quarter and split-adjusted
@@ -9,10 +9,10 @@ from pathlib import Path
 import sys
 import pandas as pd
 
-root = Path(__file__).resolve().parents[1] / 'data'
+root = Path(__file__).resolve().parents[2] / 'data'
 folder = Path(sys.argv[1])
 reports = pd.read_csv(folder/'eps_history.csv').sort_values('date')
-history = pd.read_csv(root/'jacobi-tests.csv')
+history = pd.read_csv(root / '03-signals' / 'jacobi-tests.csv')
 rows = []
 for ticker, group in history[history.year >= 2017].groupby('ticker'):
     prices = pd.read_csv(folder/(ticker+'.csv'), index_col='date')[ticker]
@@ -29,4 +29,4 @@ for ticker, group in history[history.year >= 2017].groupby('ticker'):
 columns = 'ticker year origin close end_close quarter release prior_release before earnings consensus_based'
 frame = pd.DataFrame(rows,columns=columns.split())
 assert len(frame)==70 and not frame.isna().any().any()
-frame.to_csv(root/'earnings-inputs.csv',index=False,lineterminator='\n')
+frame.to_csv(root / '02-returns' / 'earnings-inputs.csv',index=False,lineterminator='\n')
